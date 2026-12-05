@@ -1,0 +1,111 @@
+{
+  "policy_version": "policy-2026.11-r1",
+  "source": "国家医疗保障局《医疗保障基金结算清单填写规范》医保办发〔2021〕34号 修订版（原文见 domain/corpus/settlement/settlement_list_34_医疗保障基金结算清单及填写规范修订版.pdf）「住院诊疗信息」分区「实际住院天数」字段",
+  "r3_field_alignment": {
+    "结算清单.住院诊疗信息.入院时间": "internal.admit_at",
+    "结算清单.住院诊疗信息.出院时间": "internal.discharge_at",
+    "结算清单.住院诊疗信息.转科科别": "internal.transfer_ward_codes",
+    "结算清单.住院诊疗信息.实际住院天数": "internal.calendar_days"
+  },
+  "conventions": {
+    "billed_days": {
+      "name": "账单天数",
+      "source": "HIS 费用明细（被核对对象）",
+      "field": "internal.billed_days",
+      "unit": "天"
+    },
+    "restored_days": {
+      "name": "还原占床天数",
+      "source": "本产品还原口径",
+      "field": "internal.restored_days",
+      "unit": "天"
+    },
+    "calendar_days": {
+      "name": "住院日历天数",
+      "source": "结算清单 R3 实际住院天数（出院日 − 入院日 + 1）",
+      "field": "internal.calendar_days",
+      "unit": "天"
+    }
+  },
+  "product_rule": "只做「还原 vs 计费」的差，不另立第四套对外天数",
+  "diff_rule": "diff = billed_days − restored_days",
+  "difference_sources": [
+    {
+      "id": "D1",
+      "name": "入院当日算 1 天还是 0 天",
+      "description": "本产品入院当日计 1 天；结算清单 R3 实际住院天数同样计入入院当日。"
+    },
+    {
+      "id": "D2",
+      "name": "出院当日算 1 天还是 0 天",
+      "description": "本产品出院当日计 1 天；账单天数按 HIS 逐日计费口径可能与日历日不同。"
+    },
+    {
+      "id": "D3",
+      "name": "半日住院怎么算",
+      "description": "divisor=2 时按 0.5 天分位累加，不四舍五入到整数；日历日列仍为整数。"
+    }
+  ],
+  "conversion_cases": [
+    {
+      "id": "C1",
+      "admit": "2026-03-01 08:00",
+      "discharge": "2026-03-03 08:00",
+      "billed_days": 4.0,
+      "divisor": 1.0,
+      "calendar_days": 3,
+      "restored_days": 3.0,
+      "diff": 1.0
+    },
+    {
+      "id": "C2",
+      "admit": "2026-03-01 09:00",
+      "discharge": "2026-03-01 18:00",
+      "billed_days": 2.0,
+      "divisor": 1.0,
+      "calendar_days": 1,
+      "restored_days": 1.0,
+      "diff": 1.0
+    },
+    {
+      "id": "C3",
+      "admit": "2026-03-01 22:00",
+      "discharge": "2026-03-02 06:00",
+      "billed_days": 2.0,
+      "divisor": 1.0,
+      "calendar_days": 2,
+      "restored_days": 2.0,
+      "diff": 0.0
+    },
+    {
+      "id": "C4",
+      "admit": "2026-03-01 08:00",
+      "discharge": "2026-03-03 08:00",
+      "billed_days": 4.0,
+      "divisor": 2.0,
+      "calendar_days": 3,
+      "restored_days": 1.5,
+      "diff": 2.5
+    },
+    {
+      "id": "C5",
+      "admit": "2024-02-28 23:00",
+      "discharge": "2024-03-01 01:00",
+      "billed_days": 3.0,
+      "divisor": 1.0,
+      "calendar_days": 3,
+      "restored_days": 3.0,
+      "diff": 0.0
+    },
+    {
+      "id": "C6",
+      "admit": "2025-12-31 20:00",
+      "discharge": "2026-01-01 04:00",
+      "billed_days": 2.0,
+      "divisor": 1.0,
+      "calendar_days": 2,
+      "restored_days": 2.0,
+      "diff": 0.0
+    }
+  ]
+}

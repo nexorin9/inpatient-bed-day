@@ -1,0 +1,9 @@
+[
+  {
+    "case_id": "gold-059",
+    "expected": "hit",
+    "actual": "no_hit",
+    "rule_id": "R5",
+    "reason": "无红线命中"
+  }
+]

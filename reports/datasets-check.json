@@ -1,0 +1,67 @@
+{
+  "generated_at": "2026-11-27",
+  "policy": "公开数据集仅用于时点内核对拍与规模验证，不参与判定内核通过判定",
+  "datasets": [
+    {
+      "dataset": "synthea_fhir",
+      "source_url": "https://synthetichealth.github.io/synthea-sample-data/",
+      "license": "Apache-2.0 (Synthea)",
+      "retrieved_at": "2026-11-27",
+      "min_rows": 200,
+      "required_columns": [
+        "encounter_id",
+        "period_start",
+        "period_end"
+      ],
+      "status": "sample_snippet",
+      "rows": 24,
+      "columns": [
+        "resourceType",
+        "id",
+        "identifier",
+        "status",
+        "class",
+        "period"
+      ],
+      "sha256": "3d2f20804a65579125c962dc9f2ce1f45f63c944a5404d59192dafb7e5059d32",
+      "smoke_samples": [
+        {
+          "path": "tests/datasets/samples/synthea_encounters_head.csv",
+          "rows": 24,
+          "columns": [
+            "encounter_id",
+            "period_start",
+            "period_end"
+          ]
+        }
+      ],
+      "duplicate_ratio": 0.0,
+      "date_valid": true,
+      "missing_columns": [
+        "encounter_id",
+        "period_start",
+        "period_end"
+      ],
+      "note": "公开合成患者样例片段，仅用于时点内核对拍；不含真实患者信息。FHIR R4 Encounter.period 保留原始日期口径。"
+    },
+    {
+      "dataset": "mimic_iv_hosp_transfers",
+      "source_url": "https://physionet.org/content/mimiciv/",
+      "license": "PhysioNet Credentialed Health Data License 1.5.0",
+      "retrieved_at": "2026-11-27",
+      "min_rows": 10000,
+      "required_columns": [
+        "subject_id",
+        "hadm_id",
+        "intime",
+        "outtime",
+        "transfertime"
+      ],
+      "status": "not_obtained",
+      "rows": 0,
+      "columns": [],
+      "sha256": null,
+      "reason": "缺少 PhysioNet 凭据 PHYSIONET_USERNAME/PHYSIONET_PASSWORD，未取得 ≥10000 行 hosp.transfers；不伪造数据"
+    }
+  ]
+}

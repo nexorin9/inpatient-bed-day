@@ -1,0 +1,13 @@
+{
+  "N_events": 460,
+  "M_seconds": 0.0022,
+  "encounters": 30,
+  "fact_count": 136,
+  "diff_count": 10,
+  "pending_count": 20,
+  "negative_days": 0,
+  "overlap_count": 0,
+  "duplicate_day_count": 0,
+  "threshold_seconds": 5.0,
+  "stress_generator": "tests/stress/gen_stress.py（只作压力，不参与通过判定）"
+}

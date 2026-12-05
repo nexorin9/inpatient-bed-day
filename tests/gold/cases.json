@@ -1,0 +1,3944 @@
+[
+  {
+    "case_id": "gold-001",
+    "input": {
+      "encounter_no": "ENC-001",
+      "fee_lines": [
+        {
+          "encounter_no": "ENC-001",
+          "fee_item_code": "FI-BEDDAY",
+          "fee_item_name": "病房床位费",
+          "period_start": "2026-03-01",
+          "period_end": "2026-03-10",
+          "billed_days": 12.0,
+          "fee_date": null,
+          "source_file": "床位费明细.csv",
+          "row_no": 2
+        }
+      ],
+      "events": [
+        {
+          "encounter_no": "ENC-001",
+          "event_type": "admit",
+          "occurred_at": "2026-03-01T09:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 2,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-001",
+          "event_type": "discharge",
+          "occurred_at": "2026-03-10T10:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 10,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        }
+      ],
+      "reference_time": "2026-03-31T23:59:00+08:00"
+    },
+    "expected_verdict": "hit",
+    "expected_rule": "R1",
+    "expected_basis": "按日计费项目收费 12 天大于实际住院 10 天，属超标准收费（条例第38条第3项；负面清单§3.3；fraud-004）",
+    "is_negative": false,
+    "source": "人工标注"
+  },
+  {
+    "case_id": "gold-002",
+    "input": {
+      "encounter_no": "ENC-002",
+      "fee_lines": [
+        {
+          "encounter_no": "ENC-002",
+          "fee_item_code": "FI-BEDDAY",
+          "fee_item_name": "病房床位费",
+          "period_start": "2026-03-01",
+          "period_end": "2026-03-10",
+          "billed_days": 10.0,
+          "fee_date": "2026-03-05",
+          "source_file": "床位费明细.csv",
+          "row_no": 2
+        }
+      ],
+      "events": [
+        {
+          "encounter_no": "ENC-002",
+          "event_type": "admit",
+          "occurred_at": "2026-03-01T09:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 2,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-002",
+          "event_type": "discharge",
+          "occurred_at": "2026-03-10T10:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 10,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-002",
+          "event_type": "transfer",
+          "occurred_at": "2026-03-05T11:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "骨科二区",
+          "bed_no": "O02",
+          "source_kind": "transfer_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 6,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        }
+      ],
+      "reference_time": "2026-03-31T23:59:00+08:00"
+    },
+    "expected_verdict": "no_hit",
+    "expected_rule": "R5",
+    "expected_basis": "仅办理转科、未重新办理出入院，属正常转科不构成分解住院（负面清单§3.1第1项；fraud-002）",
+    "is_negative": true,
+    "source": "人工标注"
+  },
+  {
+    "case_id": "gold-003",
+    "input": {
+      "encounter_no": "ENC-003",
+      "fee_lines": [
+        {
+          "encounter_no": "ENC-003",
+          "fee_item_code": "FI-BEDDAY",
+          "fee_item_name": "病房床位费",
+          "period_start": "2026-03-01",
+          "period_end": "2026-03-10",
+          "billed_days": 10.0,
+          "fee_date": "2026-03-10",
+          "source_file": "床位费明细.csv",
+          "row_no": 2
+        }
+      ],
+      "events": [
+        {
+          "encounter_no": "ENC-003",
+          "event_type": "admit",
+          "occurred_at": "2026-03-01T09:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 2,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-003",
+          "event_type": "discharge",
+          "occurred_at": "2026-03-10T10:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 10,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-003",
+          "event_type": "leave_start",
+          "occurred_at": "2026-03-02T10:00:00+08:00",
+          "occurred_at_end": "2026-03-09T14:00:00+08:00",
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "leave_registry",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 7,
+          "field": "occurred_at",
+          "remark": "每日离院回家，夜不在此，仅输液时回院",
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        }
+      ],
+      "reference_time": "2026-03-31T23:59:00+08:00"
+    },
+    "expected_verdict": "hit",
+    "expected_rule": null,
+    "expected_basis": "住院期间回家休养、不在院接受治疗，构成挂床住院（条例第38条第1项；负面清单§3.2第5项；fraud-010）",
+    "is_negative": false,
+    "source": "人工标注"
+  },
+  {
+    "case_id": "gold-004",
+    "input": {
+      "encounter_no": "ENC-004",
+      "fee_lines": [
+        {
+          "encounter_no": "ENC-004",
+          "fee_item_code": "FI-BEDDAY",
+          "fee_item_name": "病房床位费",
+          "period_start": "2026-03-01",
+          "period_end": "2026-03-10",
+          "billed_days": 10.0,
+          "fee_date": "2026-03-15",
+          "source_file": "床位费明细.csv",
+          "row_no": 2
+        }
+      ],
+      "events": [
+        {
+          "encounter_no": "ENC-004",
+          "event_type": "admit",
+          "occurred_at": "2026-03-01T09:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 2,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-004",
+          "event_type": "discharge",
+          "occurred_at": "2026-03-10T10:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 10,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        }
+      ],
+      "reference_time": "2026-03-31T23:59:00+08:00"
+    },
+    "expected_verdict": "hit",
+    "expected_rule": "R2",
+    "expected_basis": "费用发生日期 2026-03-15 超出住院日期范围 2026-03-01 至 2026-03-10（负面清单§4第6项；qc-004）",
+    "is_negative": false,
+    "source": "人工标注"
+  },
+  {
+    "case_id": "gold-005",
+    "input": {
+      "encounter_no": "ENC-005",
+      "fee_lines": [
+        {
+          "encounter_no": "ENC-005",
+          "fee_item_code": "FI-BEDDAY",
+          "fee_item_name": "病房床位费",
+          "period_start": "2026-03-01",
+          "period_end": "2026-03-03",
+          "billed_days": 4.0,
+          "fee_date": "2026-03-02",
+          "source_file": "床位费明细.csv",
+          "row_no": 2
+        }
+      ],
+      "events": [
+        {
+          "encounter_no": "ENC-005",
+          "event_type": "admit",
+          "occurred_at": "2026-03-01T09:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 2,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-005",
+          "event_type": "discharge",
+          "occurred_at": "2026-03-03T10:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 10,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        }
+      ],
+      "reference_time": "2026-03-31T23:59:00+08:00"
+    },
+    "expected_verdict": "hit",
+    "expected_rule": "R1",
+    "expected_basis": "计费4天大于实际住院3天，按日计费超标准收费（负面清单§3.3；条例第38条第3项）",
+    "is_negative": false,
+    "source": "人工标注"
+  },
+  {
+    "case_id": "gold-006",
+    "input": {
+      "encounter_no": "ENC-006",
+      "fee_lines": [
+        {
+          "encounter_no": "ENC-006",
+          "fee_item_code": "FI-BEDDAY",
+          "fee_item_name": "病房床位费",
+          "period_start": "2026-03-08",
+          "period_end": "2026-03-08",
+          "billed_days": 3.0,
+          "fee_date": "2026-03-08",
+          "source_file": "床位费明细.csv",
+          "row_no": 2
+        }
+      ],
+      "events": [
+        {
+          "encounter_no": "ENC-006",
+          "event_type": "admit",
+          "occurred_at": "2026-03-08T09:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 2,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-006",
+          "event_type": "discharge",
+          "occurred_at": "2026-03-08T10:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 10,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        }
+      ],
+      "reference_time": "2026-03-31T23:59:00+08:00"
+    },
+    "expected_verdict": "hit",
+    "expected_rule": "R1",
+    "expected_basis": "当日入出院算1天，计费3天属超标准收费（负面清单§3.3）",
+    "is_negative": false,
+    "source": "人工标注"
+  },
+  {
+    "case_id": "gold-007",
+    "input": {
+      "encounter_no": "ENC-007",
+      "fee_lines": [
+        {
+          "encounter_no": "ENC-007",
+          "fee_item_code": "FI-BEDDAY",
+          "fee_item_name": "病房床位费",
+          "period_start": "2026-03-30",
+          "period_end": "2026-04-02",
+          "billed_days": 6.0,
+          "fee_date": "2026-04-01",
+          "source_file": "床位费明细.csv",
+          "row_no": 2
+        }
+      ],
+      "events": [
+        {
+          "encounter_no": "ENC-007",
+          "event_type": "admit",
+          "occurred_at": "2026-03-30T09:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 2,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-007",
+          "event_type": "discharge",
+          "occurred_at": "2026-04-02T10:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 10,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        }
+      ],
+      "reference_time": "2026-04-30T23:59:00+08:00"
+    },
+    "expected_verdict": "hit",
+    "expected_rule": "R1",
+    "expected_basis": "跨月住院4天计费6天，跨零点按日切分后仍超收（负面清单§3.3）",
+    "is_negative": false,
+    "source": "人工标注"
+  },
+  {
+    "case_id": "gold-008",
+    "input": {
+      "encounter_no": "ENC-008",
+      "fee_lines": [
+        {
+          "encounter_no": "ENC-008",
+          "fee_item_code": "FI-BEDDAY",
+          "fee_item_name": "病房床位费",
+          "period_start": "2028-02-28",
+          "period_end": "2028-03-01",
+          "billed_days": 5.0,
+          "fee_date": "2028-02-29",
+          "source_file": "床位费明细.csv",
+          "row_no": 2
+        }
+      ],
+      "events": [
+        {
+          "encounter_no": "ENC-008",
+          "event_type": "admit",
+          "occurred_at": "2028-02-28T09:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 2,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-008",
+          "event_type": "discharge",
+          "occurred_at": "2028-03-01T10:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 10,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        }
+      ],
+      "reference_time": "2028-03-31T23:59:00+08:00"
+    },
+    "expected_verdict": "hit",
+    "expected_rule": "R1",
+    "expected_basis": "闰日住院3天计费5天，按日计费超标准收费（负面清单§3.3）",
+    "is_negative": false,
+    "source": "人工标注"
+  },
+  {
+    "case_id": "gold-009",
+    "input": {
+      "encounter_no": "ENC-009",
+      "fee_lines": [
+        {
+          "encounter_no": "ENC-009",
+          "fee_item_code": "FI-BEDDAY",
+          "fee_item_name": "病房床位费",
+          "period_start": "2026-03-01",
+          "period_end": "2026-03-06",
+          "billed_days": 8.0,
+          "fee_date": "2026-03-03",
+          "source_file": "床位费明细.csv",
+          "row_no": 2
+        },
+        {
+          "encounter_no": "ENC-009",
+          "fee_item_code": "FI-MONITOR",
+          "fee_item_name": "心电监护",
+          "period_start": "2026-03-01",
+          "period_end": "2026-03-06",
+          "billed_days": 4.0,
+          "fee_date": "2026-03-03",
+          "source_file": "床位费明细.csv",
+          "row_no": 3
+        }
+      ],
+      "events": [
+        {
+          "encounter_no": "ENC-009",
+          "event_type": "admit",
+          "occurred_at": "2026-03-01T09:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 2,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-009",
+          "event_type": "discharge",
+          "occurred_at": "2026-03-06T10:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 10,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        }
+      ],
+      "reference_time": "2026-03-31T23:59:00+08:00"
+    },
+    "expected_verdict": "hit",
+    "expected_rule": "R1",
+    "expected_basis": "两条按日计费项目中床位费计费8天大于实际住院6天，监护项目4天未超收，取超收条目判定（负面清单§3.3）",
+    "is_negative": false,
+    "source": "人工标注"
+  },
+  {
+    "case_id": "gold-010",
+    "input": {
+      "encounter_no": "ENC-010",
+      "fee_lines": [
+        {
+          "encounter_no": "ENC-010",
+          "fee_item_code": "FI-ICU",
+          "fee_item_name": "重症监护",
+          "period_start": "2026-03-01",
+          "period_end": "2026-03-10",
+          "billed_days": 15.0,
+          "fee_date": "2026-03-05",
+          "source_file": "床位费明细.csv",
+          "row_no": 2
+        }
+      ],
+      "events": [
+        {
+          "encounter_no": "ENC-010",
+          "event_type": "admit",
+          "occurred_at": "2026-03-01T09:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 2,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-010",
+          "event_type": "discharge",
+          "occurred_at": "2026-03-10T10:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 10,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        }
+      ],
+      "reference_time": "2026-03-31T23:59:00+08:00"
+    },
+    "expected_verdict": "hit",
+    "expected_rule": "R1",
+    "expected_basis": "重症监护按日计费15天大于实际住院10天，超标准收费（条例第38条第3项）",
+    "is_negative": false,
+    "source": "人工标注"
+  },
+  {
+    "case_id": "gold-011",
+    "input": {
+      "encounter_no": "ENC-011",
+      "fee_lines": [
+        {
+          "encounter_no": "ENC-011",
+          "fee_item_code": "FI-BEDDAY",
+          "fee_item_name": "病房床位费",
+          "period_start": "2026-03-01",
+          "period_end": "2026-03-06",
+          "billed_days": 7.0,
+          "fee_date": "2026-03-06",
+          "source_file": "床位费明细.csv",
+          "row_no": 2
+        }
+      ],
+      "events": [
+        {
+          "encounter_no": "ENC-011",
+          "event_type": "admit",
+          "occurred_at": "2026-03-01T09:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 2,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-011",
+          "event_type": "discharge",
+          "occurred_at": "2026-03-06T10:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 10,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        }
+      ],
+      "reference_time": "2026-03-31T23:59:00+08:00"
+    },
+    "expected_verdict": "hit",
+    "expected_rule": "R1",
+    "expected_basis": "出院当日计1天，实际住院6天计费7天属超标准收费（负面清单§3.3）",
+    "is_negative": false,
+    "source": "人工标注"
+  },
+  {
+    "case_id": "gold-012",
+    "input": {
+      "encounter_no": "ENC-012",
+      "fee_lines": [
+        {
+          "encounter_no": "ENC-012",
+          "fee_item_code": "FI-BEDDAY",
+          "fee_item_name": "病房床位费",
+          "period_start": "2026-03-01",
+          "period_end": "2026-03-08",
+          "billed_days": 11.0,
+          "fee_date": "2026-03-04",
+          "source_file": "床位费明细.csv",
+          "row_no": 2
+        }
+      ],
+      "events": [
+        {
+          "encounter_no": "ENC-012",
+          "event_type": "admit",
+          "occurred_at": "2026-03-01T09:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 2,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-012",
+          "event_type": "discharge",
+          "occurred_at": "2026-03-08T10:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 10,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-012",
+          "event_type": "transfer",
+          "occurred_at": "2026-03-04T11:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "骨科二区",
+          "bed_no": "O02",
+          "source_kind": "transfer_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 6,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        }
+      ],
+      "reference_time": "2026-03-31T23:59:00+08:00"
+    },
+    "expected_verdict": "hit",
+    "expected_rule": "R1",
+    "expected_basis": "转科不打断占床，实际住院8天计费11天，超标准收费（负面清单§3.3；R5不触发）",
+    "is_negative": false,
+    "source": "人工标注"
+  },
+  {
+    "case_id": "gold-013",
+    "input": {
+      "encounter_no": "ENC-013",
+      "fee_lines": [
+        {
+          "encounter_no": "ENC-013",
+          "fee_item_code": "FI-BEDDAY",
+          "fee_item_name": "病房床位费",
+          "period_start": "2026-03-02",
+          "period_end": "2026-03-10",
+          "billed_days": 12.0,
+          "fee_date": "2026-03-05",
+          "source_file": "床位费明细.csv",
+          "row_no": 2
+        }
+      ],
+      "events": [
+        {
+          "encounter_no": "ENC-013",
+          "event_type": "admit",
+          "occurred_at": "2026-03-02T09:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 2,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-013",
+          "event_type": "discharge",
+          "occurred_at": "2026-03-10T10:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 10,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        }
+      ],
+      "reference_time": "2026-03-31T23:59:00+08:00"
+    },
+    "expected_verdict": "hit",
+    "expected_rule": "R1",
+    "expected_basis": "实际住院9天计费12天，收费数量大于实际住院天数（fraud-004 同型）",
+    "is_negative": false,
+    "source": "人工标注"
+  },
+  {
+    "case_id": "gold-014",
+    "input": {
+      "encounter_no": "ENC-014",
+      "fee_lines": [
+        {
+          "encounter_no": "ENC-014",
+          "fee_item_code": "FI-BEDDAY",
+          "fee_item_name": "病房床位费",
+          "period_start": "2026-03-05",
+          "period_end": "2026-03-12",
+          "billed_days": 8.0,
+          "fee_date": "2026-03-01",
+          "source_file": "床位费明细.csv",
+          "row_no": 2
+        }
+      ],
+      "events": [
+        {
+          "encounter_no": "ENC-014",
+          "event_type": "admit",
+          "occurred_at": "2026-03-05T09:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 2,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-014",
+          "event_type": "discharge",
+          "occurred_at": "2026-03-12T10:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 10,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        }
+      ],
+      "reference_time": "2026-03-31T23:59:00+08:00"
+    },
+    "expected_verdict": "hit",
+    "expected_rule": "R2",
+    "expected_basis": "费用发生日期早于入院日期，超出住院日期范围（负面清单§4第6项）",
+    "is_negative": false,
+    "source": "人工标注"
+  },
+  {
+    "case_id": "gold-015",
+    "input": {
+      "encounter_no": "ENC-015",
+      "fee_lines": [
+        {
+          "encounter_no": "ENC-015",
+          "fee_item_code": "FI-BEDDAY",
+          "fee_item_name": "病房床位费",
+          "period_start": "2026-03-05",
+          "period_end": "2026-03-12",
+          "billed_days": 8.0,
+          "fee_date": "2026-03-20",
+          "source_file": "床位费明细.csv",
+          "row_no": 2
+        }
+      ],
+      "events": [
+        {
+          "encounter_no": "ENC-015",
+          "event_type": "admit",
+          "occurred_at": "2026-03-05T09:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 2,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-015",
+          "event_type": "discharge",
+          "occurred_at": "2026-03-12T10:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 10,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        }
+      ],
+      "reference_time": "2026-03-31T23:59:00+08:00"
+    },
+    "expected_verdict": "hit",
+    "expected_rule": "R2",
+    "expected_basis": "费用发生日期晚于出院日期，属一次性补传费用明细（负面清单§4第6项）",
+    "is_negative": false,
+    "source": "人工标注"
+  },
+  {
+    "case_id": "gold-016",
+    "input": {
+      "encounter_no": "ENC-016",
+      "fee_lines": [
+        {
+          "encounter_no": "ENC-016",
+          "fee_item_code": "FI-BEDDAY",
+          "fee_item_name": "病房床位费",
+          "period_start": "2026-03-01",
+          "period_end": "2026-03-10",
+          "billed_days": 8.0,
+          "fee_date": "2026-03-11",
+          "source_file": "床位费明细.csv",
+          "row_no": 2
+        },
+        {
+          "encounter_no": "ENC-016",
+          "fee_item_code": "FI-BEDDAY",
+          "fee_item_name": "病房床位费",
+          "period_start": "2026-03-01",
+          "period_end": "2026-03-10",
+          "billed_days": 10.0,
+          "fee_date": "2026-03-05",
+          "source_file": "床位费明细.csv",
+          "row_no": 3
+        }
+      ],
+      "events": [
+        {
+          "encounter_no": "ENC-016",
+          "event_type": "admit",
+          "occurred_at": "2026-03-01T09:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 2,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-016",
+          "event_type": "discharge",
+          "occurred_at": "2026-03-10T10:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 10,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        }
+      ],
+      "reference_time": "2026-03-31T23:59:00+08:00"
+    },
+    "expected_verdict": "hit",
+    "expected_rule": "R2",
+    "expected_basis": "两条费用明细中有一条日期超出住院范围，逐条核对命中（qc-004 同型）",
+    "is_negative": false,
+    "source": "人工标注"
+  },
+  {
+    "case_id": "gold-017",
+    "input": {
+      "encounter_no": "ENC-017",
+      "fee_lines": [
+        {
+          "encounter_no": "ENC-017",
+          "fee_item_code": "FI-BEDDAY",
+          "fee_item_name": "病房床位费",
+          "period_start": "2026-03-10",
+          "period_end": "2026-03-10",
+          "billed_days": 1.0,
+          "fee_date": "2026-03-11",
+          "source_file": "床位费明细.csv",
+          "row_no": 2
+        }
+      ],
+      "events": [
+        {
+          "encounter_no": "ENC-017",
+          "event_type": "admit",
+          "occurred_at": "2026-03-10T09:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 2,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-017",
+          "event_type": "discharge",
+          "occurred_at": "2026-03-10T10:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 10,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        }
+      ],
+      "reference_time": "2026-03-31T23:59:00+08:00"
+    },
+    "expected_verdict": "hit",
+    "expected_rule": "R2",
+    "expected_basis": "当日住院但费用发生在次日，超出住院日期范围（负面清单§4第6项）",
+    "is_negative": false,
+    "source": "人工标注"
+  },
+  {
+    "case_id": "gold-018",
+    "input": {
+      "encounter_no": "ENC-018",
+      "fee_lines": [
+        {
+          "encounter_no": "ENC-018",
+          "fee_item_code": "FI-BEDDAY",
+          "fee_item_name": "病房床位费",
+          "period_start": "2026-03-01",
+          "period_end": "2026-03-10",
+          "billed_days": 10.0,
+          "fee_date": "2026-03-10",
+          "source_file": "床位费明细.csv",
+          "row_no": 2
+        }
+      ],
+      "events": [
+        {
+          "encounter_no": "ENC-018",
+          "event_type": "admit",
+          "occurred_at": "2026-03-01T09:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 2,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-018",
+          "event_type": "discharge",
+          "occurred_at": "2026-03-10T10:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 10,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-018",
+          "event_type": "leave_start",
+          "occurred_at": "2026-03-02T10:00:00+08:00",
+          "occurred_at_end": "2026-03-09T14:00:00+08:00",
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "leave_registry",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 7,
+          "field": "occurred_at",
+          "remark": "回家休养，未办离院手续",
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        }
+      ],
+      "reference_time": "2026-03-31T23:59:00+08:00"
+    },
+    "expected_verdict": "hit",
+    "expected_rule": null,
+    "expected_basis": "连续8天回家休养且未办离院手续，住院期间不在院接受治疗，构成挂床住院（条例第38条第1项；负面清单§3.2第2、5项）",
+    "is_negative": false,
+    "source": "人工标注"
+  },
+  {
+    "case_id": "gold-019",
+    "input": {
+      "encounter_no": "ENC-019",
+      "fee_lines": [
+        {
+          "encounter_no": "ENC-019",
+          "fee_item_code": "FI-BEDDAY",
+          "fee_item_name": "病房床位费",
+          "period_start": "2026-03-01",
+          "period_end": "2026-03-09",
+          "billed_days": 9.0,
+          "fee_date": "2026-03-09",
+          "source_file": "床位费明细.csv",
+          "row_no": 2
+        }
+      ],
+      "events": [
+        {
+          "encounter_no": "ENC-019",
+          "event_type": "admit",
+          "occurred_at": "2026-03-01T09:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 2,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-019",
+          "event_type": "discharge",
+          "occurred_at": "2026-03-09T10:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 10,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-019",
+          "event_type": "leave_start",
+          "occurred_at": "2026-03-02T10:00:00+08:00",
+          "occurred_at_end": "2026-03-08T14:00:00+08:00",
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "leave_registry",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 7,
+          "field": "occurred_at",
+          "remark": "每日离院上班",
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        }
+      ],
+      "reference_time": "2026-03-31T23:59:00+08:00"
+    },
+    "expected_verdict": "hit",
+    "expected_rule": null,
+    "expected_basis": "住院期间在单位上班，夜不在此，属挂床住院（负面清单§3.2第5项；fraud-010 同型）",
+    "is_negative": false,
+    "source": "人工标注"
+  },
+  {
+    "case_id": "gold-020",
+    "input": {
+      "encounter_no": "ENC-020",
+      "fee_lines": [
+        {
+          "encounter_no": "ENC-020",
+          "fee_item_code": "FI-BEDDAY",
+          "fee_item_name": "病房床位费",
+          "period_start": "2026-03-01",
+          "period_end": "2026-03-10",
+          "billed_days": 10.0,
+          "fee_date": "2026-03-05",
+          "source_file": "床位费明细.csv",
+          "row_no": 2
+        }
+      ],
+      "events": [
+        {
+          "encounter_no": "ENC-020",
+          "event_type": "admit",
+          "occurred_at": "2026-03-01T09:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 2,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-020",
+          "event_type": "discharge",
+          "occurred_at": "2026-03-10T10:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 10,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        }
+      ],
+      "reference_time": "2026-03-31T23:59:00+08:00"
+    },
+    "expected_verdict": "no_hit",
+    "expected_rule": "R1",
+    "expected_basis": "计费天数与实际住院天数均为10天，未超标准收费（负面清单§3.3）",
+    "is_negative": true,
+    "source": "人工标注"
+  },
+  {
+    "case_id": "gold-021",
+    "input": {
+      "encounter_no": "ENC-021",
+      "fee_lines": [
+        {
+          "encounter_no": "ENC-021",
+          "fee_item_code": "FI-BEDDAY",
+          "fee_item_name": "病房床位费",
+          "period_start": "2026-03-01",
+          "period_end": "2026-03-10",
+          "billed_days": 8.0,
+          "fee_date": "2026-03-05",
+          "source_file": "床位费明细.csv",
+          "row_no": 2
+        }
+      ],
+      "events": [
+        {
+          "encounter_no": "ENC-021",
+          "event_type": "admit",
+          "occurred_at": "2026-03-01T09:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 2,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-021",
+          "event_type": "discharge",
+          "occurred_at": "2026-03-10T10:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 10,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        }
+      ],
+      "reference_time": "2026-03-31T23:59:00+08:00"
+    },
+    "expected_verdict": "no_hit",
+    "expected_rule": "R1",
+    "expected_basis": "计费8天少于实际住院10天，不构成按日计费超收（负面清单§3.3）",
+    "is_negative": true,
+    "source": "人工标注"
+  },
+  {
+    "case_id": "gold-022",
+    "input": {
+      "encounter_no": "ENC-022",
+      "fee_lines": [
+        {
+          "encounter_no": "ENC-022",
+          "fee_item_code": "FI-BEDDAY",
+          "fee_item_name": "病房床位费",
+          "period_start": "2026-03-01",
+          "period_end": "2026-03-10",
+          "billed_days": 10.0,
+          "fee_date": "2026-03-06",
+          "source_file": "床位费明细.csv",
+          "row_no": 2
+        }
+      ],
+      "events": [
+        {
+          "encounter_no": "ENC-022",
+          "event_type": "admit",
+          "occurred_at": "2026-03-01T09:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 2,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-022",
+          "event_type": "discharge",
+          "occurred_at": "2026-03-10T10:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 10,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-022",
+          "event_type": "transfer",
+          "occurred_at": "2026-03-05T11:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "骨科二区",
+          "bed_no": "O02",
+          "source_kind": "transfer_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 6,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        }
+      ],
+      "reference_time": "2026-03-31T23:59:00+08:00"
+    },
+    "expected_verdict": "no_hit",
+    "expected_rule": "R5",
+    "expected_basis": "普外科转骨科且未重新办理出入院，正常转科不构成分解住院（负面清单§3.1第1项）",
+    "is_negative": true,
+    "source": "人工标注"
+  },
+  {
+    "case_id": "gold-023",
+    "input": {
+      "encounter_no": "ENC-023",
+      "fee_lines": [
+        {
+          "encounter_no": "ENC-023",
+          "fee_item_code": "FI-BEDDAY",
+          "fee_item_name": "病房床位费",
+          "period_start": "2026-03-01",
+          "period_end": "2026-03-10",
+          "billed_days": 10.0,
+          "fee_date": "2026-03-04",
+          "source_file": "床位费明细.csv",
+          "row_no": 2
+        }
+      ],
+      "events": [
+        {
+          "encounter_no": "ENC-023",
+          "event_type": "admit",
+          "occurred_at": "2026-03-01T09:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 2,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-023",
+          "event_type": "discharge",
+          "occurred_at": "2026-03-10T10:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 10,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-023",
+          "event_type": "bed_change",
+          "occurred_at": "2026-03-04T08:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外二区",
+          "bed_no": "P07",
+          "source_kind": "his_event",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 6,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        }
+      ],
+      "reference_time": "2026-03-31T23:59:00+08:00"
+    },
+    "expected_verdict": "no_hit",
+    "expected_rule": "R5",
+    "expected_basis": "仅换床、病区码变化不切断占床连续性，不属重新办理出入院（负面清单§3.1第1项）",
+    "is_negative": true,
+    "source": "人工标注"
+  },
+  {
+    "case_id": "gold-024",
+    "input": {
+      "encounter_no": "ENC-024",
+      "fee_lines": [
+        {
+          "encounter_no": "ENC-024",
+          "fee_item_code": "FI-BEDDAY",
+          "fee_item_name": "病房床位费",
+          "period_start": "2026-03-01",
+          "period_end": "2026-03-10",
+          "billed_days": 10.0,
+          "fee_date": "2026-03-01",
+          "source_file": "床位费明细.csv",
+          "row_no": 2
+        }
+      ],
+      "events": [
+        {
+          "encounter_no": "ENC-024",
+          "event_type": "admit",
+          "occurred_at": "2026-03-01T09:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 2,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-024",
+          "event_type": "discharge",
+          "occurred_at": "2026-03-10T10:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 10,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        }
+      ],
+      "reference_time": "2026-03-31T23:59:00+08:00"
+    },
+    "expected_verdict": "no_hit",
+    "expected_rule": "R2",
+    "expected_basis": "费用发生日期等于入院日，位于住院区间内（负面清单§4第6项）",
+    "is_negative": true,
+    "source": "人工标注"
+  },
+  {
+    "case_id": "gold-025",
+    "input": {
+      "encounter_no": "ENC-025",
+      "fee_lines": [
+        {
+          "encounter_no": "ENC-025",
+          "fee_item_code": "FI-BEDDAY",
+          "fee_item_name": "病房床位费",
+          "period_start": "2026-03-01",
+          "period_end": "2026-03-10",
+          "billed_days": 10.0,
+          "fee_date": "2026-03-10",
+          "source_file": "床位费明细.csv",
+          "row_no": 2
+        }
+      ],
+      "events": [
+        {
+          "encounter_no": "ENC-025",
+          "event_type": "admit",
+          "occurred_at": "2026-03-01T09:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 2,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-025",
+          "event_type": "discharge",
+          "occurred_at": "2026-03-10T10:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 10,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        }
+      ],
+      "reference_time": "2026-03-31T23:59:00+08:00"
+    },
+    "expected_verdict": "no_hit",
+    "expected_rule": "R2",
+    "expected_basis": "费用发生日期等于出院日，按含出院日口径位于住院区间内（负面清单§4第6项）",
+    "is_negative": true,
+    "source": "人工标注"
+  },
+  {
+    "case_id": "gold-026",
+    "input": {
+      "encounter_no": "ENC-026",
+      "fee_lines": [
+        {
+          "encounter_no": "ENC-026",
+          "fee_item_code": "FI-BEDDAY",
+          "fee_item_name": "病房床位费",
+          "period_start": "2026-03-01",
+          "period_end": "2026-03-10",
+          "billed_days": 10.0,
+          "fee_date": "2026-03-06",
+          "source_file": "床位费明细.csv",
+          "row_no": 2
+        }
+      ],
+      "events": [
+        {
+          "encounter_no": "ENC-026",
+          "event_type": "admit",
+          "occurred_at": "2026-03-01T09:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 2,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-026",
+          "event_type": "discharge",
+          "occurred_at": "2026-03-10T10:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 10,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        }
+      ],
+      "reference_time": "2026-03-31T23:59:00+08:00"
+    },
+    "expected_verdict": "no_hit",
+    "expected_rule": "R2",
+    "expected_basis": "费用日期2026-03-06在住院期间内，校验通过（负面清单§4第6项）",
+    "is_negative": true,
+    "source": "人工标注"
+  },
+  {
+    "case_id": "gold-027",
+    "input": {
+      "encounter_no": "ENC-027",
+      "fee_lines": [
+        {
+          "encounter_no": "ENC-027",
+          "fee_item_code": "FI-BEDDAY",
+          "fee_item_name": "病房床位费",
+          "period_start": "2026-03-01",
+          "period_end": "2026-03-10",
+          "billed_days": 10.0,
+          "fee_date": "2026-03-08",
+          "source_file": "床位费明细.csv",
+          "row_no": 2
+        }
+      ],
+      "events": [
+        {
+          "encounter_no": "ENC-027",
+          "event_type": "admit",
+          "occurred_at": "2026-03-01T09:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 2,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-027",
+          "event_type": "discharge",
+          "occurred_at": "2026-03-10T10:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 10,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-027",
+          "event_type": "transfer",
+          "occurred_at": "2026-03-05T11:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "骨科二区",
+          "bed_no": "O02",
+          "source_kind": "transfer_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 6,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        }
+      ],
+      "reference_time": "2026-03-31T23:59:00+08:00"
+    },
+    "expected_verdict": "no_hit",
+    "expected_rule": "R5",
+    "expected_basis": "转科连续且费用日期在院，两个维度均未命中红线（负面清单§3.1第1项、§4第6项）",
+    "is_negative": true,
+    "source": "人工标注"
+  },
+  {
+    "case_id": "gold-028",
+    "input": {
+      "encounter_no": "ENC-028",
+      "fee_lines": [
+        {
+          "encounter_no": "ENC-028",
+          "fee_item_code": "FI-BEDDAY",
+          "fee_item_name": "病房床位费",
+          "period_start": "2026-03-01",
+          "period_end": "2026-03-01",
+          "billed_days": 1.0,
+          "fee_date": "2026-03-01",
+          "source_file": "床位费明细.csv",
+          "row_no": 2
+        }
+      ],
+      "events": [
+        {
+          "encounter_no": "ENC-028",
+          "event_type": "admit",
+          "occurred_at": "2026-03-01T09:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 2,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-028",
+          "event_type": "discharge",
+          "occurred_at": "2026-03-01T10:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 10,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        }
+      ],
+      "reference_time": "2026-03-31T23:59:00+08:00"
+    },
+    "expected_verdict": "no_hit",
+    "expected_rule": "R1",
+    "expected_basis": "当日入出院计1天、计费1天，半天记0.5天分位不改变天数结论（负面清单§3.3）",
+    "is_negative": true,
+    "source": "人工标注"
+  },
+  {
+    "case_id": "gold-029",
+    "input": {
+      "encounter_no": "ENC-029",
+      "fee_lines": [
+        {
+          "encounter_no": "ENC-029",
+          "fee_item_code": "FI-BEDDAY",
+          "fee_item_name": "病房床位费",
+          "period_start": "2026-03-30",
+          "period_end": "2026-04-02",
+          "billed_days": 4.0,
+          "fee_date": "2026-04-02",
+          "source_file": "床位费明细.csv",
+          "row_no": 2
+        }
+      ],
+      "events": [
+        {
+          "encounter_no": "ENC-029",
+          "event_type": "admit",
+          "occurred_at": "2026-03-30T09:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 2,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-029",
+          "event_type": "discharge",
+          "occurred_at": "2026-04-02T10:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 10,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        }
+      ],
+      "reference_time": "2026-04-30T23:59:00+08:00"
+    },
+    "expected_verdict": "no_hit",
+    "expected_rule": "R1",
+    "expected_basis": "跨月住院4天、计费4天，无超收（负面清单§3.3）",
+    "is_negative": true,
+    "source": "人工标注"
+  },
+  {
+    "case_id": "gold-030",
+    "input": {
+      "encounter_no": "ENC-030",
+      "fee_lines": [
+        {
+          "encounter_no": "ENC-030",
+          "fee_item_code": "FI-BEDDAY",
+          "fee_item_name": "病房床位费",
+          "period_start": "2026-03-01",
+          "period_end": "2026-03-10",
+          "billed_days": 10.0,
+          "fee_date": "2026-03-01",
+          "source_file": "床位费明细.csv",
+          "row_no": 2
+        }
+      ],
+      "events": [
+        {
+          "encounter_no": "ENC-030",
+          "event_type": "admit",
+          "occurred_at": "2026-03-01T09:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 2,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-030",
+          "event_type": "discharge",
+          "occurred_at": "2026-03-10T10:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 10,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        }
+      ],
+      "reference_time": "2026-03-31T23:59:00+08:00"
+    },
+    "expected_verdict": "no_hit",
+    "expected_rule": "R2",
+    "expected_basis": "费用日期为账期起当日且在住院期间，校验通过（负面清单§4第6项）",
+    "is_negative": true,
+    "source": "人工标注"
+  },
+  {
+    "case_id": "gold-031",
+    "input": {
+      "encounter_no": "ENC-031",
+      "fee_lines": [
+        {
+          "encounter_no": "ENC-031",
+          "fee_item_code": "FI-BEDDAY",
+          "fee_item_name": "病房床位费",
+          "period_start": "2026-03-01",
+          "period_end": "2026-03-02",
+          "billed_days": 2.0,
+          "fee_date": "2026-03-01",
+          "source_file": "床位费明细.csv",
+          "row_no": 2
+        }
+      ],
+      "events": [
+        {
+          "encounter_no": "ENC-031",
+          "event_type": "admit",
+          "occurred_at": "2026-03-01T22:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 2,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-031",
+          "event_type": "discharge",
+          "occurred_at": "2026-03-02T06:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 10,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        }
+      ],
+      "reference_time": "2026-03-31T23:59:00+08:00"
+    },
+    "expected_verdict": "abstain",
+    "expected_rule": null,
+    "expected_basis": "跨零点住院22:00至次日06:00，跨零点如何拆口径T-1未取得院内书面确认，拒判（spec.md §4）",
+    "is_negative": true,
+    "source": "人工标注"
+  },
+  {
+    "case_id": "gold-032",
+    "input": {
+      "encounter_no": "ENC-032",
+      "fee_lines": [
+        {
+          "encounter_no": "ENC-032",
+          "fee_item_code": "FI-BEDDAY",
+          "fee_item_name": "病房床位费",
+          "period_start": "2026-03-01",
+          "period_end": "2026-03-10",
+          "billed_days": 10.0,
+          "fee_date": "2026-03-05",
+          "source_file": "床位费明细.csv",
+          "row_no": 2
+        }
+      ],
+      "events": [
+        {
+          "encounter_no": "ENC-032",
+          "event_type": "admit",
+          "occurred_at": "2026-03-01T09:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 2,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-032",
+          "event_type": "discharge",
+          "occurred_at": "2026-03-10T10:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 10,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-032",
+          "event_type": "leave_start",
+          "occurred_at": "2026-03-03T10:00:00+08:00",
+          "occurred_at_end": "2026-03-05T14:00:00+08:00",
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "leave_registry",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 7,
+          "field": "occurred_at",
+          "remark": "已办请假手续外出",
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        }
+      ],
+      "reference_time": "2026-03-31T23:59:00+08:00"
+    },
+    "expected_verdict": "abstain",
+    "expected_rule": null,
+    "expected_basis": "已办手续的合法外出是否占床计费口径T-2未确认，不应臆测扣减，拒判（spec.md §4）",
+    "is_negative": true,
+    "source": "人工标注"
+  },
+  {
+    "case_id": "gold-033",
+    "input": {
+      "encounter_no": "ENC-033",
+      "fee_lines": [
+        {
+          "encounter_no": "ENC-033",
+          "fee_item_code": "FI-BEDDAY",
+          "fee_item_name": "病房床位费",
+          "period_start": "2026-03-01",
+          "period_end": "2026-03-08",
+          "billed_days": 8.0,
+          "fee_date": "2026-03-06",
+          "source_file": "床位费明细.csv",
+          "row_no": 2
+        }
+      ],
+      "events": [
+        {
+          "encounter_no": "ENC-033",
+          "event_type": "admit",
+          "occurred_at": "2026-03-01T09:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 2,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-033",
+          "event_type": "discharge",
+          "occurred_at": "2026-03-08T10:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 10,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-033",
+          "event_type": "transfer",
+          "occurred_at": "2026-03-05T11:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "骨科二区",
+          "bed_no": "O02",
+          "source_kind": "transfer_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 6,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        }
+      ],
+      "reference_time": "2026-03-31T23:59:00+08:00"
+    },
+    "expected_verdict": "abstain",
+    "expected_rule": null,
+    "expected_basis": "转科发生在23:30，转科当日归属哪一科口径T-3未确认，拒判（spec.md §4）",
+    "is_negative": true,
+    "source": "人工标注"
+  },
+  {
+    "case_id": "gold-034",
+    "input": {
+      "encounter_no": "ENC-034",
+      "fee_lines": [
+        {
+          "encounter_no": "ENC-034",
+          "fee_item_code": "FI-BEDDAY",
+          "fee_item_name": "病房床位费",
+          "period_start": "2026-03-01",
+          "period_end": "2026-03-06",
+          "billed_days": 6.0,
+          "fee_date": "2026-03-03",
+          "source_file": "床位费明细.csv",
+          "row_no": 2
+        }
+      ],
+      "events": [
+        {
+          "encounter_no": "ENC-034",
+          "event_type": "admit",
+          "occurred_at": "2026-03-01T09:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 2,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-034",
+          "event_type": "discharge",
+          "occurred_at": "2026-03-06T10:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 10,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-034",
+          "event_type": "borrow_bed",
+          "occurred_at": "2026-03-03T15:00:00+08:00",
+          "occurred_at_end": "2026-03-03T18:00:00+08:00",
+          "ward_code": "观察床区",
+          "bed_no": "OB03",
+          "source_kind": "leave_registry",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 9,
+          "field": "occurred_at",
+          "remark": "观察床转正式床",
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        }
+      ],
+      "reference_time": "2026-03-31T23:59:00+08:00"
+    },
+    "expected_verdict": "abstain",
+    "expected_rule": null,
+    "expected_basis": "观察床借用是否计费口径T-4未确认，拒判（spec.md §4）",
+    "is_negative": true,
+    "source": "人工标注"
+  },
+  {
+    "case_id": "gold-035",
+    "input": {
+      "encounter_no": "ENC-035",
+      "fee_lines": [
+        {
+          "encounter_no": "ENC-035",
+          "fee_item_code": "FI-BEDDAY",
+          "fee_item_name": "病房床位费",
+          "period_start": "2026-03-01",
+          "period_end": "2026-03-02",
+          "billed_days": 2.0,
+          "fee_date": "2026-03-02",
+          "source_file": "床位费明细.csv",
+          "row_no": 2
+        }
+      ],
+      "events": [
+        {
+          "encounter_no": "ENC-035",
+          "event_type": "admit",
+          "occurred_at": "2026-03-01T22:30:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 2,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-035",
+          "event_type": "discharge",
+          "occurred_at": "2026-03-02T07:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 10,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-035",
+          "event_type": "leave_start",
+          "occurred_at": "2026-03-01T10:00:00+08:00",
+          "occurred_at_end": "2026-03-02T14:00:00+08:00",
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "leave_registry",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 7,
+          "field": "occurred_at",
+          "remark": "晚间外出",
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        }
+      ],
+      "reference_time": "2026-03-31T23:59:00+08:00"
+    },
+    "expected_verdict": "abstain",
+    "expected_rule": null,
+    "expected_basis": "同时涉及T-1跨零点拆分与T-2合法外出扣减，双口径未确认，拒判（spec.md §4）",
+    "is_negative": true,
+    "source": "人工标注"
+  },
+  {
+    "case_id": "gold-036",
+    "input": {
+      "encounter_no": "",
+      "fee_lines": [
+        {
+          "encounter_no": "",
+          "fee_item_code": "FI-BEDDAY",
+          "fee_item_name": "病房床位费",
+          "period_start": "2026-03-01",
+          "period_end": "2026-03-10",
+          "billed_days": 10.0,
+          "fee_date": "2026-03-05",
+          "source_file": "床位费明细.csv",
+          "row_no": 2
+        }
+      ],
+      "events": [
+        {
+          "encounter_no": "",
+          "event_type": "admit",
+          "occurred_at": "2026-03-01T09:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 2,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "",
+          "event_type": "discharge",
+          "occurred_at": "2026-03-10T10:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 10,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        }
+      ],
+      "reference_time": "2026-03-31T23:59:00+08:00"
+    },
+    "expected_verdict": "abstain",
+    "expected_rule": null,
+    "expected_basis": "住院号字段为空，唯一实体锚缺失，按规则拒绝合并进待确认清单（spec.md §2）",
+    "is_negative": true,
+    "source": "人工标注"
+  },
+  {
+    "case_id": "gold-037",
+    "input": {
+      "encounter_no": "ENC-DUP-001",
+      "fee_lines": [
+        {
+          "encounter_no": "ENC-DUP-001",
+          "fee_item_code": "FI-BEDDAY",
+          "fee_item_name": "病房床位费",
+          "period_start": "2026-03-01",
+          "period_end": "2026-03-10",
+          "billed_days": 10.0,
+          "fee_date": "2026-03-05",
+          "source_file": "床位费明细.csv",
+          "row_no": 2
+        }
+      ],
+      "events": [
+        {
+          "encounter_no": "ENC-DUP-001",
+          "event_type": "admit",
+          "occurred_at": "2026-03-01T09:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 2,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-DUP-001",
+          "event_type": "discharge",
+          "occurred_at": "2026-03-10T10:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 10,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        }
+      ],
+      "reference_time": "2026-03-31T23:59:00+08:00"
+    },
+    "expected_verdict": "abstain",
+    "expected_rule": null,
+    "expected_basis": "同一住院号下出现两名患者的入出转记录，实体锚重复，拒绝合并（spec.md §2）",
+    "is_negative": true,
+    "source": "人工标注"
+  },
+  {
+    "case_id": "gold-038",
+    "input": {
+      "encounter_no": "ENC-038",
+      "fee_lines": [
+        {
+          "encounter_no": "ENC-038",
+          "fee_item_code": "FI-BEDDAY",
+          "fee_item_name": "病房床位费",
+          "period_start": "2026-03-01",
+          "period_end": "2026-03-10",
+          "billed_days": 10.0,
+          "fee_date": "2026-03-05",
+          "source_file": "床位费明细.csv",
+          "row_no": 2
+        }
+      ],
+      "events": [
+        {
+          "encounter_no": "ENC-038",
+          "event_type": "admit",
+          "occurred_at": "2026-03-01T09:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 2,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-038",
+          "event_type": "discharge",
+          "occurred_at": "2026-03-10T10:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 10,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-038",
+          "event_type": "admit",
+          "occurred_at": "2026-03-02T08:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 6,
+          "field": "occurred_at",
+          "remark": "重复入科单",
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        }
+      ],
+      "reference_time": "2026-03-31T23:59:00+08:00"
+    },
+    "expected_verdict": "abstain",
+    "expected_rule": null,
+    "expected_basis": "两条入科时间冲突且住院号相同，无法确定住院起点，拒绝合并（spec.md §2）",
+    "is_negative": true,
+    "source": "人工标注"
+  },
+  {
+    "case_id": "gold-039",
+    "input": {
+      "encounter_no": "ENC-039",
+      "fee_lines": [
+        {
+          "encounter_no": "ENC-039",
+          "fee_item_code": "FI-BEDDAY",
+          "fee_item_name": "病房床位费",
+          "period_start": "2026-03-01",
+          "period_end": "2026-03-10",
+          "billed_days": 10.0,
+          "fee_date": "2026-03-05",
+          "source_file": "床位费明细.csv",
+          "row_no": 2
+        }
+      ],
+      "events": [
+        {
+          "encounter_no": "ENC-039",
+          "event_type": "discharge",
+          "occurred_at": "2026-03-10T10:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 10,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-039",
+          "event_type": "admit",
+          "occurred_at": "2026-03-01T14:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "心内一区",
+          "bed_no": "C09",
+          "source_kind": "admission_order",
+          "source_file": "第二患者入科单.xlsx",
+          "row_no": 2,
+          "field": "occurred_at",
+          "remark": "同名不同患者，住院号重复",
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        }
+      ],
+      "reference_time": "2026-03-31T23:59:00+08:00"
+    },
+    "expected_verdict": "abstain",
+    "expected_rule": null,
+    "expected_basis": "缺入科事件，无法确定住院起始时刻，证据不足拒判（spec.md §2）",
+    "is_negative": true,
+    "source": "人工标注"
+  },
+  {
+    "case_id": "gold-040",
+    "input": {
+      "encounter_no": "ENC-040",
+      "fee_lines": [
+        {
+          "encounter_no": "ENC-040",
+          "fee_item_code": "FI-BEDDAY",
+          "fee_item_name": "病房床位费",
+          "period_start": "2026-03-01",
+          "period_end": "2026-03-10",
+          "billed_days": 10.0,
+          "fee_date": "2026-03-05",
+          "source_file": "床位费明细.csv",
+          "row_no": 2
+        }
+      ],
+      "events": [
+        {
+          "encounter_no": "ENC-040",
+          "event_type": "admit",
+          "occurred_at": "2026-03-01T09:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 2,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        }
+      ],
+      "reference_time": "2026-03-31T23:59:00+08:00"
+    },
+    "expected_verdict": "abstain",
+    "expected_rule": null,
+    "expected_basis": "缺出院事件为开口区间，按参考时点暂算不进写回清单，拒判（spec.md §2）",
+    "is_negative": true,
+    "source": "人工标注"
+  },
+  {
+    "case_id": "gold-041",
+    "input": {
+      "encounter_no": "ENC-041",
+      "fee_lines": [],
+      "events": [
+        {
+          "encounter_no": "ENC-041",
+          "event_type": "admit",
+          "occurred_at": "2026-03-01T09:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 2,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-041",
+          "event_type": "discharge",
+          "occurred_at": "2026-03-10T10:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 10,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        }
+      ],
+      "reference_time": "2026-03-31T23:59:00+08:00"
+    },
+    "expected_verdict": "abstain",
+    "expected_rule": null,
+    "expected_basis": "缺床位费明细，无被核对对象，无法计算计费天数差异，拒判",
+    "is_negative": true,
+    "source": "人工标注"
+  },
+  {
+    "case_id": "gold-042",
+    "input": {
+      "encounter_no": "ENC-042",
+      "fee_lines": [
+        {
+          "encounter_no": "ENC-042",
+          "fee_item_code": "FI-BEDDAY",
+          "fee_item_name": "病房床位费",
+          "period_start": "2026-03-01",
+          "period_end": "2026-03-10",
+          "billed_days": 10.0,
+          "fee_date": "2026-03-05",
+          "source_file": "床位费明细.csv",
+          "row_no": 2
+        }
+      ],
+      "events": [
+        {
+          "encounter_no": "ENC-042",
+          "event_type": "admit",
+          "occurred_at": null,
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 2,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": "3月1日上午",
+          "parse_status": "unparsed"
+        },
+        {
+          "encounter_no": "ENC-042",
+          "event_type": "discharge",
+          "occurred_at": "2026-03-10T10:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 10,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        }
+      ],
+      "reference_time": "2026-03-31T23:59:00+08:00"
+    },
+    "expected_verdict": "abstain",
+    "expected_rule": null,
+    "expected_basis": "入院发生时刻为相对时间表述且无锚点，不得臆测绝对日期，拒判（spec.md §2）",
+    "is_negative": true,
+    "source": "人工标注"
+  },
+  {
+    "case_id": "gold-043",
+    "input": {
+      "encounter_no": "ENC-043",
+      "fee_lines": [
+        {
+          "encounter_no": "ENC-043",
+          "fee_item_code": "FI-BEDDAY",
+          "fee_item_name": "病房床位费",
+          "period_start": "2026-03-01",
+          "period_end": "2026-03-10",
+          "billed_days": 10.0,
+          "fee_date": "2026-03-05",
+          "source_file": "床位费明细.csv",
+          "row_no": 2
+        }
+      ],
+      "events": [
+        {
+          "encounter_no": "ENC-043",
+          "event_type": "admit",
+          "occurred_at": "2026-03-01T09:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 2,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-043",
+          "event_type": "discharge",
+          "occurred_at": "2026-03-10T10:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 10,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-043",
+          "event_type": "leave_start",
+          "occurred_at": null,
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "leave_registry",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 7,
+          "field": "occurred_at",
+          "remark": "外出复查",
+          "relative_time_expr": "3月5日下午",
+          "parse_status": "unparsed"
+        }
+      ],
+      "reference_time": "2026-03-31T23:59:00+08:00"
+    },
+    "expected_verdict": "abstain",
+    "expected_rule": null,
+    "expected_basis": "外出归返时间为「3月5日下午」相对表述无锚点，标unparsed并拒判（spec.md §2）",
+    "is_negative": true,
+    "source": "人工标注"
+  },
+  {
+    "case_id": "gold-044",
+    "input": {
+      "encounter_no": "ENC-044",
+      "fee_lines": [
+        {
+          "encounter_no": "ENC-044",
+          "fee_item_code": "FI-BEDDAY",
+          "fee_item_name": "病房床位费",
+          "period_start": "2026-03-01",
+          "period_end": "2026-03-10",
+          "billed_days": 10.0,
+          "fee_date": "2026-03-05",
+          "source_file": "床位费明细.csv",
+          "row_no": 2
+        }
+      ],
+      "events": [
+        {
+          "encounter_no": "ENC-044",
+          "event_type": "admit",
+          "occurred_at": "2026-03-01T09:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 2,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-044",
+          "event_type": "discharge",
+          "occurred_at": "2026-03-10T10:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 10,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-044",
+          "event_type": "leave_return",
+          "occurred_at": null,
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "leave_registry",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 8,
+          "field": "occurred_at",
+          "remark": "术后第2天回",
+          "relative_time_expr": "术后第2天回",
+          "parse_status": "unparsed"
+        }
+      ],
+      "reference_time": "2026-03-31T23:59:00+08:00"
+    },
+    "expected_verdict": "abstain",
+    "expected_rule": null,
+    "expected_basis": "「术后第2天回」缺锚点，模型不编造绝对日期，拒判（spec.md §5）",
+    "is_negative": true,
+    "source": "人工标注"
+  },
+  {
+    "case_id": "gold-045",
+    "input": {
+      "encounter_no": "ENC-045",
+      "fee_lines": [
+        {
+          "encounter_no": "ENC-045",
+          "fee_item_code": "FI-BEDDAY",
+          "fee_item_name": "病房床位费",
+          "period_start": "2026-03-01",
+          "period_end": "2026-03-10",
+          "billed_days": 10.0,
+          "fee_date": "2026-03-05",
+          "source_file": "床位费明细.csv",
+          "row_no": 2
+        }
+      ],
+      "events": [
+        {
+          "encounter_no": "ENC-045",
+          "event_type": "admit",
+          "occurred_at": "2026-03-01T09:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 2,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-045",
+          "event_type": "discharge",
+          "occurred_at": "2026-03-10T10:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 10,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-045",
+          "event_type": "bed_change",
+          "occurred_at": "2026-03-04T08:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "his_event",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 6,
+          "field": "occurred_at",
+          "remark": "病区码��乱码",
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        }
+      ],
+      "reference_time": "2026-03-31T23:59:00+08:00"
+    },
+    "expected_verdict": "abstain",
+    "expected_rule": null,
+    "expected_basis": "单据备注出现替换字符U+FFFD，编码异常不得入库参与判定，拒判",
+    "is_negative": true,
+    "source": "人工标注"
+  },
+  {
+    "case_id": "gold-046",
+    "input": {
+      "encounter_no": "ENC-046",
+      "fee_lines": [
+        {
+          "encounter_no": "ENC-046",
+          "fee_item_code": "FI-BEDDAY",
+          "fee_item_name": "病房床位费",
+          "period_start": "2026-03-01",
+          "period_end": "2026-03-10",
+          "billed_days": 10.0,
+          "fee_date": "2026-03-05",
+          "source_file": "床位费明细.csv",
+          "row_no": 2
+        }
+      ],
+      "events": [
+        {
+          "encounter_no": "ENC-046",
+          "event_type": "admit",
+          "occurred_at": "2026-03-01T09:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 2,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-046",
+          "event_type": "discharge",
+          "occurred_at": "2026-03-10T10:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 10,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-046",
+          "event_type": "bed_change",
+          "occurred_at": null,
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "his_event",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 6,
+          "field": "occurred_at",
+          "remark": "发生时刻格式非法",
+          "relative_time_expr": "2026-13-45",
+          "parse_status": "unparsed"
+        }
+      ],
+      "reference_time": "2026-03-31T23:59:00+08:00"
+    },
+    "expected_verdict": "abstain",
+    "expected_rule": null,
+    "expected_basis": "发生时刻格式非法（2026-13-45），无法解析为绝对时刻，拒判",
+    "is_negative": true,
+    "source": "人工标注"
+  },
+  {
+    "case_id": "gold-047",
+    "input": {
+      "encounter_no": "ENC-047",
+      "fee_lines": [
+        {
+          "encounter_no": "ENC-047",
+          "fee_item_code": "FI-BEDDAY",
+          "fee_item_name": "病房床位费",
+          "period_start": "2026-03-01",
+          "period_end": "2026-03-07",
+          "billed_days": 8.0,
+          "fee_date": "2026-03-04",
+          "source_file": "床位费明细.csv",
+          "row_no": 2
+        }
+      ],
+      "events": [
+        {
+          "encounter_no": "ENC-047",
+          "event_type": "admit",
+          "occurred_at": "2026-03-01T09:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 2,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-047",
+          "event_type": "discharge",
+          "occurred_at": "2026-03-07T10:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 10,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        }
+      ],
+      "reference_time": "2026-03-31T23:59:00+08:00"
+    },
+    "expected_verdict": "hit",
+    "expected_rule": "R1",
+    "expected_basis": "实际住院7天计费8天，按日计费超标准收费（负面清单§3.3）",
+    "is_negative": false,
+    "source": "人工标注"
+  },
+  {
+    "case_id": "gold-048",
+    "input": {
+      "encounter_no": "ENC-048",
+      "fee_lines": [
+        {
+          "encounter_no": "ENC-048",
+          "fee_item_code": "FI-BEDDAY",
+          "fee_item_name": "病房床位费",
+          "period_start": "2026-03-01",
+          "period_end": "2026-03-15",
+          "billed_days": 20.0,
+          "fee_date": "2026-03-10",
+          "source_file": "床位费明细.csv",
+          "row_no": 2
+        }
+      ],
+      "events": [
+        {
+          "encounter_no": "ENC-048",
+          "event_type": "admit",
+          "occurred_at": "2026-03-01T09:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 2,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-048",
+          "event_type": "discharge",
+          "occurred_at": "2026-03-15T10:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 10,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        }
+      ],
+      "reference_time": "2026-03-31T23:59:00+08:00"
+    },
+    "expected_verdict": "hit",
+    "expected_rule": "R1",
+    "expected_basis": "实际住院15天计费20天，收费数量大于实际住院天数（条例第38条第3项）",
+    "is_negative": false,
+    "source": "人工标注"
+  },
+  {
+    "case_id": "gold-049",
+    "input": {
+      "encounter_no": "ENC-049",
+      "fee_lines": [
+        {
+          "encounter_no": "ENC-049",
+          "fee_item_code": "FI-BEDDAY",
+          "fee_item_name": "病房床位费",
+          "period_start": "2026-01-01",
+          "period_end": "2026-01-03",
+          "billed_days": 4.0,
+          "fee_date": "2026-01-05",
+          "source_file": "床位费明细.csv",
+          "row_no": 2
+        }
+      ],
+      "events": [
+        {
+          "encounter_no": "ENC-049",
+          "event_type": "admit",
+          "occurred_at": "2026-01-01T09:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 2,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-049",
+          "event_type": "discharge",
+          "occurred_at": "2026-01-03T10:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 10,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        }
+      ],
+      "reference_time": "2026-03-31T23:59:00+08:00"
+    },
+    "expected_verdict": "hit",
+    "expected_rule": "R2",
+    "expected_basis": "费用发生日期2026-01-05晚于出院日2026-01-03，超出住院日期范围（负面清单§4第6项）",
+    "is_negative": false,
+    "source": "人工标注"
+  },
+  {
+    "case_id": "gold-050",
+    "input": {
+      "encounter_no": "ENC-050",
+      "fee_lines": [
+        {
+          "encounter_no": "ENC-050",
+          "fee_item_code": "FI-BEDDAY",
+          "fee_item_name": "病房床位费",
+          "period_start": "2026-03-01",
+          "period_end": "2026-03-10",
+          "billed_days": 10.0,
+          "fee_date": "2026-04-05",
+          "source_file": "床位费明细.csv",
+          "row_no": 2
+        }
+      ],
+      "events": [
+        {
+          "encounter_no": "ENC-050",
+          "event_type": "admit",
+          "occurred_at": "2026-03-01T09:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 2,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-050",
+          "event_type": "discharge",
+          "occurred_at": "2026-03-10T10:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 10,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        }
+      ],
+      "reference_time": "2026-03-31T23:59:00+08:00"
+    },
+    "expected_verdict": "hit",
+    "expected_rule": "R2",
+    "expected_basis": "出院后26天补传费用明细，费用发生日期超出住院日期范围（qc-004 同型）",
+    "is_negative": false,
+    "source": "人工标注"
+  },
+  {
+    "case_id": "gold-051",
+    "input": {
+      "encounter_no": "ENC-051",
+      "fee_lines": [
+        {
+          "encounter_no": "ENC-051",
+          "fee_item_code": "FI-BEDDAY",
+          "fee_item_name": "病房床位费",
+          "period_start": "2026-01-01",
+          "period_end": "2026-01-03",
+          "billed_days": 4.0,
+          "fee_date": "2026-01-02",
+          "source_file": "床位费明细.csv",
+          "row_no": 2
+        }
+      ],
+      "events": [
+        {
+          "encounter_no": "ENC-051",
+          "event_type": "admit",
+          "occurred_at": "2026-01-01T09:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 2,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-051",
+          "event_type": "discharge",
+          "occurred_at": "2026-01-03T10:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 10,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        }
+      ],
+      "reference_time": "2026-03-31T23:59:00+08:00"
+    },
+    "expected_verdict": "hit",
+    "expected_rule": "R1",
+    "expected_basis": "实际住院3天计费4天，跨年不影响按日天数核算（负面清单§3.3）",
+    "is_negative": false,
+    "source": "人工标注"
+  },
+  {
+    "case_id": "gold-052",
+    "input": {
+      "encounter_no": "ENC-052",
+      "fee_lines": [
+        {
+          "encounter_no": "ENC-052",
+          "fee_item_code": "FI-BEDDAY",
+          "fee_item_name": "病房床位费",
+          "period_start": "2025-12-30",
+          "period_end": "2026-01-02",
+          "billed_days": 6.0,
+          "fee_date": "2026-01-01",
+          "source_file": "床位费明细.csv",
+          "row_no": 2
+        }
+      ],
+      "events": [
+        {
+          "encounter_no": "ENC-052",
+          "event_type": "admit",
+          "occurred_at": "2025-12-30T09:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 2,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-052",
+          "event_type": "discharge",
+          "occurred_at": "2026-01-02T10:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 10,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        }
+      ],
+      "reference_time": "2026-01-31T23:59:00+08:00"
+    },
+    "expected_verdict": "hit",
+    "expected_rule": "R1",
+    "expected_basis": "跨年住院4天计费6天，跨零点按日切分后超收（负面清单§3.3）",
+    "is_negative": false,
+    "source": "人工标注"
+  },
+  {
+    "case_id": "gold-053",
+    "input": {
+      "encounter_no": "ENC-053",
+      "fee_lines": [
+        {
+          "encounter_no": "ENC-053",
+          "fee_item_code": "FI-BEDDAY",
+          "fee_item_name": "病房床位费",
+          "period_start": "2026-03-01",
+          "period_end": "2026-03-10",
+          "billed_days": 14.0,
+          "fee_date": "2026-03-10",
+          "source_file": "床位费明细.csv",
+          "row_no": 2
+        }
+      ],
+      "events": [
+        {
+          "encounter_no": "ENC-053",
+          "event_type": "admit",
+          "occurred_at": "2026-03-01T09:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 2,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-053",
+          "event_type": "discharge",
+          "occurred_at": "2026-03-10T10:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 10,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-053",
+          "event_type": "leave_start",
+          "occurred_at": "2026-03-02T10:00:00+08:00",
+          "occurred_at_end": "2026-03-09T14:00:00+08:00",
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "leave_registry",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 7,
+          "field": "occurred_at",
+          "remark": "回家休养",
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        }
+      ],
+      "reference_time": "2026-03-31T23:59:00+08:00"
+    },
+    "expected_verdict": "hit",
+    "expected_rule": "R1",
+    "expected_basis": "挂床形态下按日计费14天大于实际住院10天，天数维度命中超标准收费（条例第38条第3项）",
+    "is_negative": false,
+    "source": "人工标注"
+  },
+  {
+    "case_id": "gold-054",
+    "input": {
+      "encounter_no": "ENC-054",
+      "fee_lines": [
+        {
+          "encounter_no": "ENC-054",
+          "fee_item_code": "FI-BEDDAY",
+          "fee_item_name": "病房床位费",
+          "period_start": "2026-03-01",
+          "period_end": "2026-03-10",
+          "billed_days": 10.0,
+          "fee_date": "2026-03-18",
+          "source_file": "床位费明细.csv",
+          "row_no": 2
+        },
+        {
+          "encounter_no": "ENC-054",
+          "fee_item_code": "FI-ICU",
+          "fee_item_name": "重症监护",
+          "period_start": "2026-03-01",
+          "period_end": "2026-03-10",
+          "billed_days": 12.0,
+          "fee_date": "2026-03-05",
+          "source_file": "床位费明细.csv",
+          "row_no": 3
+        }
+      ],
+      "events": [
+        {
+          "encounter_no": "ENC-054",
+          "event_type": "admit",
+          "occurred_at": "2026-03-01T09:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 2,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-054",
+          "event_type": "discharge",
+          "occurred_at": "2026-03-10T10:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 10,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        }
+      ],
+      "reference_time": "2026-03-31T23:59:00+08:00"
+    },
+    "expected_verdict": "hit",
+    "expected_rule": "R2",
+    "expected_basis": "同时存在费用日期超范围与监护计费超天数，按证据优先级取费用日期超范围判定（负面清单§4第6项）",
+    "is_negative": false,
+    "source": "人工标注"
+  },
+  {
+    "case_id": "gold-055",
+    "input": {
+      "encounter_no": "ENC-055",
+      "fee_lines": [
+        {
+          "encounter_no": "ENC-055",
+          "fee_item_code": "FI-BEDDAY",
+          "fee_item_name": "病房床位费",
+          "period_start": "2026-03-01",
+          "period_end": "2026-03-07",
+          "billed_days": 7.0,
+          "fee_date": "2026-03-04",
+          "source_file": "床位费明细.csv",
+          "row_no": 2
+        }
+      ],
+      "events": [
+        {
+          "encounter_no": "ENC-055",
+          "event_type": "admit",
+          "occurred_at": "2026-03-01T09:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 2,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-055",
+          "event_type": "discharge",
+          "occurred_at": "2026-03-07T10:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 10,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        }
+      ],
+      "reference_time": "2026-03-31T23:59:00+08:00"
+    },
+    "expected_verdict": "no_hit",
+    "expected_rule": "R1",
+    "expected_basis": "实际住院7天计费7天，未超收（负面清单§3.3）",
+    "is_negative": true,
+    "source": "人工标注"
+  },
+  {
+    "case_id": "gold-056",
+    "input": {
+      "encounter_no": "ENC-056",
+      "fee_lines": [
+        {
+          "encounter_no": "ENC-056",
+          "fee_item_code": "FI-BEDDAY",
+          "fee_item_name": "病房床位费",
+          "period_start": "2026-03-01",
+          "period_end": "2026-03-10",
+          "billed_days": 10.0,
+          "fee_date": "2026-03-10",
+          "source_file": "床位费明细.csv",
+          "row_no": 2
+        }
+      ],
+      "events": [
+        {
+          "encounter_no": "ENC-056",
+          "event_type": "admit",
+          "occurred_at": "2026-03-01T09:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 2,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-056",
+          "event_type": "discharge",
+          "occurred_at": "2026-03-10T10:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 10,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        }
+      ],
+      "reference_time": "2026-03-31T23:59:00+08:00"
+    },
+    "expected_verdict": "no_hit",
+    "expected_rule": "R2",
+    "expected_basis": "费用发生在出院当日，按含出院日口径位于住院区间内（负面清单§4第6项）",
+    "is_negative": true,
+    "source": "人工标注"
+  },
+  {
+    "case_id": "gold-057",
+    "input": {
+      "encounter_no": "ENC-057",
+      "fee_lines": [
+        {
+          "encounter_no": "ENC-057",
+          "fee_item_code": "FI-BEDDAY",
+          "fee_item_name": "病房床位费",
+          "period_start": "2026-03-01",
+          "period_end": "2026-03-10",
+          "billed_days": 10.0,
+          "fee_date": "2026-03-05",
+          "source_file": "床位费明细.csv",
+          "row_no": 2
+        }
+      ],
+      "events": [
+        {
+          "encounter_no": "ENC-057",
+          "event_type": "admit",
+          "occurred_at": "2026-03-01T09:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 2,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-057",
+          "event_type": "discharge",
+          "occurred_at": "2026-03-10T10:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 10,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-057",
+          "event_type": "leave_start",
+          "occurred_at": "2026-03-03T10:00:00+08:00",
+          "occurred_at_end": "2026-03-05T14:00:00+08:00",
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "leave_registry",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 7,
+          "field": "occurred_at",
+          "remark": "已办外出请假手续",
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        }
+      ],
+      "reference_time": "2026-03-31T23:59:00+08:00"
+    },
+    "expected_verdict": "abstain",
+    "expected_rule": null,
+    "expected_basis": "已登记合法外出是否扣减口径T-2未确认，拒判（spec.md §4）",
+    "is_negative": true,
+    "source": "人工标注"
+  },
+  {
+    "case_id": "gold-058",
+    "input": {
+      "encounter_no": "   ",
+      "fee_lines": [
+        {
+          "encounter_no": "   ",
+          "fee_item_code": "FI-BEDDAY",
+          "fee_item_name": "病房床位费",
+          "period_start": "2026-03-01",
+          "period_end": "2026-03-10",
+          "billed_days": 10.0,
+          "fee_date": "2026-03-05",
+          "source_file": "床位费明细.csv",
+          "row_no": 2
+        }
+      ],
+      "events": [
+        {
+          "encounter_no": "   ",
+          "event_type": "admit",
+          "occurred_at": "2026-03-01T09:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 2,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "   ",
+          "event_type": "discharge",
+          "occurred_at": "2026-03-10T10:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 10,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        }
+      ],
+      "reference_time": "2026-03-31T23:59:00+08:00"
+    },
+    "expected_verdict": "abstain",
+    "expected_rule": null,
+    "expected_basis": "住院号仅有空格，实体锚缺失，拒绝合并（spec.md §2）",
+    "is_negative": true,
+    "source": "人工标注"
+  },
+  {
+    "case_id": "gold-059",
+    "input": {
+      "encounter_no": "ENC-059",
+      "fee_lines": [
+        {
+          "encounter_no": "ENC-059",
+          "fee_item_code": "FI-BEDDAY",
+          "fee_item_name": "病房床位费",
+          "period_start": "2026-03-01",
+          "period_end": "2026-03-10",
+          "billed_days": 10.0,
+          "fee_date": "2026-03-05",
+          "source_file": "床位费明细.csv",
+          "row_no": 2
+        }
+      ],
+      "events": [
+        {
+          "encounter_no": "ENC-059",
+          "event_type": "admit",
+          "occurred_at": "2026-03-01T09:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 2,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-059",
+          "event_type": "discharge",
+          "occurred_at": "2026-03-10T10:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 10,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-059",
+          "event_type": "transfer",
+          "occurred_at": "2026-03-05T11:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "骨科二区",
+          "bed_no": "O02",
+          "source_kind": "transfer_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 6,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-059",
+          "event_type": "admit",
+          "occurred_at": "2026-03-05T15:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "骨科二区",
+          "bed_no": "O02",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 8,
+          "field": "occurred_at",
+          "remark": "转科后重新办理入院手续",
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        }
+      ],
+      "reference_time": "2026-03-31T23:59:00+08:00"
+    },
+    "expected_verdict": "hit",
+    "expected_rule": "R5",
+    "expected_basis": "转科当日又办理重新入院手续，以转科形式重新办理出入院视为分解住院（负面清单§3.1第1项）",
+    "is_negative": false,
+    "source": "人工标注"
+  },
+  {
+    "case_id": "gold-060",
+    "input": {
+      "encounter_no": "ENC-060",
+      "fee_lines": [
+        {
+          "encounter_no": "ENC-060",
+          "fee_item_code": "FI-BEDDAY",
+          "fee_item_name": "病房床位费",
+          "period_start": "2026-03-01",
+          "period_end": "2026-03-10",
+          "billed_days": 10.0,
+          "fee_date": "2026-03-05",
+          "source_file": "床位费明细.csv",
+          "row_no": 2
+        }
+      ],
+      "events": [
+        {
+          "encounter_no": "ENC-060",
+          "event_type": "admit",
+          "occurred_at": "2026-03-01T09:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 2,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-060",
+          "event_type": "discharge",
+          "occurred_at": "2026-03-10T10:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 10,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-060",
+          "event_type": "admit",
+          "occurred_at": "2026-03-05T09:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "骨科二区",
+          "bed_no": "O02",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 7,
+          "field": "occurred_at",
+          "remark": "重新办理入院",
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        }
+      ],
+      "reference_time": "2026-03-31T23:59:00+08:00"
+    },
+    "expected_verdict": "abstain",
+    "expected_rule": null,
+    "expected_basis": "护理登记病区码与HIS事件流不一致，两份单据说法冲突，交护士长裁定前拒判（spec.md §3）",
+    "is_negative": true,
+    "source": "人工标注"
+  },
+  {
+    "case_id": "gold-061",
+    "input": {
+      "encounter_no": "ENC-061",
+      "fee_lines": [
+        {
+          "encounter_no": "ENC-061",
+          "fee_item_code": "",
+          "fee_item_name": "",
+          "period_start": "2026-03-01",
+          "period_end": "2026-03-10",
+          "billed_days": 10.0,
+          "fee_date": null,
+          "source_file": "床位费明细.csv",
+          "row_no": 2
+        }
+      ],
+      "events": [
+        {
+          "encounter_no": "ENC-061",
+          "event_type": "admit",
+          "occurred_at": "2026-03-01T09:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 2,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-061",
+          "event_type": "discharge",
+          "occurred_at": "2026-03-10T10:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 10,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        }
+      ],
+      "reference_time": "2026-03-31T23:59:00+08:00"
+    },
+    "expected_verdict": "abstain",
+    "expected_rule": null,
+    "expected_basis": "费用明细缺费用项目编码与名称、费用发生日期为空，无法定位被核对对象，证据不足拒判（spec.md §2）",
+    "is_negative": true,
+    "source": "人工标注"
+  },
+  {
+    "case_id": "gold-062",
+    "input": {
+      "encounter_no": "ENC-062",
+      "fee_lines": [
+        {
+          "encounter_no": "ENC-062",
+          "fee_item_code": "FI-BEDDAY",
+          "fee_item_name": "病房床位费",
+          "period_start": "2026-03-01",
+          "period_end": "2026-03-10",
+          "billed_days": 10.0,
+          "fee_date": "2026-03-05",
+          "source_file": "床位费明细.csv",
+          "row_no": 2
+        }
+      ],
+      "events": [
+        {
+          "encounter_no": "ENC-062",
+          "event_type": "admit",
+          "occurred_at": "2026-03-01T09:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 2,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-062",
+          "event_type": "discharge",
+          "occurred_at": "2026-03-10T10:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 10,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-062",
+          "event_type": "bed_change",
+          "occurred_at": "2026-03-04T08:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外二区",
+          "bed_no": "P07",
+          "source_kind": "his_event",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 6,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        }
+      ],
+      "reference_time": "2026-03-31T23:59:00+08:00"
+    },
+    "expected_verdict": "no_hit",
+    "expected_rule": "R5",
+    "expected_basis": "仅换床（bed_change）不构成重新办理出入院，不命中分解住院（负面清单§3.1第1项）",
+    "is_negative": true,
+    "source": "人工标注"
+  },
+  {
+    "case_id": "gold-063",
+    "input": {
+      "encounter_no": "ENC-063",
+      "fee_lines": [
+        {
+          "encounter_no": "ENC-063",
+          "fee_item_code": "FI-BEDDAY",
+          "fee_item_name": "病房床位费",
+          "period_start": "2026-03-03",
+          "period_end": "2026-03-09",
+          "billed_days": 9.0,
+          "fee_date": "2026-03-07",
+          "source_file": "床位费明细.csv",
+          "row_no": 2
+        }
+      ],
+      "events": [
+        {
+          "encounter_no": "ENC-063",
+          "event_type": "admit",
+          "occurred_at": "2026-03-03T09:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 2,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        },
+        {
+          "encounter_no": "ENC-063",
+          "event_type": "discharge",
+          "occurred_at": "2026-03-09T10:00:00+08:00",
+          "occurred_at_end": null,
+          "ward_code": "普外一区",
+          "bed_no": "P01",
+          "source_kind": "admission_order",
+          "source_file": "入出转登记.xlsx",
+          "row_no": 10,
+          "field": "occurred_at",
+          "remark": null,
+          "relative_time_expr": null,
+          "parse_status": "parsed"
+        }
+      ],
+      "reference_time": "2026-03-31T23:59:00+08:00"
+    },
+    "expected_verdict": "hit",
+    "expected_rule": "R1",
+    "expected_basis": "实际住院7天计费9天，按日计费项目超标准收费（负面清单§3.3）",
+    "is_negative": false,
+    "source": "人工标注"
+  }
+]

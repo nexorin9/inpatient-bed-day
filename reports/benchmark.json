@@ -1,0 +1,21 @@
+{
+  "batch_size": 30,
+  "sample_composition": "每 3 名 1 名超计费（R1 命中），其余正常住院；含入出转登记与床位费明细",
+  "policy_version": "policy-2026.11-r1",
+  "manual_baseline": {
+    "total_seconds_estimate": 27000.0,
+    "median_per_case_seconds_estimate": 900.0,
+    "note": "现场单次计时估算（n=30，单名 10–20 分钟取中位 15），非精确承诺",
+    "hits_expected": 10
+  },
+  "product": {
+    "total_seconds": 0.0008,
+    "median_per_case_seconds": 0.0,
+    "hits": 10,
+    "verdict_rows": 30,
+    "all_basis_traceable": true
+  },
+  "speedup_factor": 34262134.4,
+  "hit_coverage_ratio": 1.0,
+  "missed_cases": []
+}

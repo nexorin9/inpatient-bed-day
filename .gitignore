@@ -1,0 +1,36 @@
+# 环境与凭据
+.env
+.env.local
+*.pem
+*.key
+
+# Python 虚拟环境
+venv/
+.venv/
+env/
+
+# 依赖与构建产物
+node_modules/
+target/
+dist/
+build/
+coverage/
+*.egg-info/
+.eggs/
+
+# 运行期数据与日志（导出包、事实库、审计日志均为运行时产物，不入仓库）
+out/
+data/
+logs/
+*.log
+
+# 缓存
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# 轮次元数据（不属于产品代码）
+score.json

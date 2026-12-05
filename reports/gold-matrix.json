@@ -1,0 +1,145 @@
+{
+  "dataset": "gold",
+  "case_count": 63,
+  "precision": 1.0,
+  "recall": 0.9643,
+  "abstain_rate": 0.1746,
+  "confusion": {
+    "tp": 27,
+    "fp": 0,
+    "fn": 1,
+    "tn": 24,
+    "abstain_correct": 11,
+    "abstain_total": 11
+  },
+  "per_rule": {
+    "R1": {
+      "tp": 16,
+      "fp": 0,
+      "fn": 0,
+      "tn": 0
+    },
+    "R5": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "tn": 24
+    },
+    "R4": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "tn": 0
+    },
+    "R2": {
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "tn": 0
+    },
+    "ABSTAIN": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 0
+    }
+  },
+  "misjudged": [
+    {
+      "case_id": "gold-059",
+      "expected": "hit",
+      "actual": "no_hit",
+      "rule_id": "R5",
+      "reason": "无红线命中"
+    }
+  ],
+  "thresholds": {
+    "precision": 0.9,
+    "recall": 0.85,
+    "abstain_rate": 0.15
+  },
+  "passed": true,
+  "rule_basis": {
+    "R1": {
+      "rule_id": "R1",
+      "operator": "billed_days > restored_days",
+      "clause": "《医疗保障基金使用监督管理条例》（国务院令第735号）第38条第3项",
+      "source": "domain/rules/医保违规负面清单.md §3.3（超标准收费表现形式）",
+      "quote": "按日计费项目收费数量大于实际住院天数",
+      "judgeable": "可判定",
+      "case": "domain/cases/fraud_review_cases.json fraud-004"
+    },
+    "R2": {
+      "rule_id": "R2",
+      "operator": "fee_date ∉ [admit, discharge]",
+      "clause": "《医疗保障基金使用监督管理条例》（国务院令第735号）第38条；domain/rules/医保违规负面清单.md §4 第6项",
+      "source": "domain/rules/医保违规负面清单.md §4 第6项",
+      "quote": "费用发生日期超出住院日期范围，或一次性补传费用明细",
+      "judgeable": "可判定",
+      "case": "domain/cases/settlement_qc_cases.json qc-004"
+    },
+    "R3": {
+      "rule_id": "R3",
+      "operator": "字段名口径对齐",
+      "clause": "医保办发〔2021〕34号 §2 实际住院天数",
+      "source": "domain/dictionaries/医保结算清单字段规范.md §2",
+      "quote": "实际住院天数",
+      "judgeable": "可判定（字段级）",
+      "case": ""
+    },
+    "R4": {
+      "rule_id": "R4",
+      "operator": "外出时段 ∩ 占床时段",
+      "clause": "《医疗保障基金使用监督管理条例》（国务院令第735号）第38条第1项（挂床住院）",
+      "source": "domain/rules/医保违规负面清单.md §3.2",
+      "quote": "住院期间在单位上班或回家休养",
+      "judgeable": "半可判定（T-2 口径待定）",
+      "case": "domain/cases/fraud_review_cases.json fraud-010"
+    },
+    "R5": {
+      "rule_id": "R5",
+      "operator": "transfer vs 重新出入院",
+      "clause": "《医疗保障基金使用监督管理条例》（国务院令第735号）第38条；domain/rules/医保违规负面清单.md §3.1 第1项",
+      "source": "domain/rules/医保违规负面清单.md §3.1 第1项",
+      "quote": "同一医院以转科治疗形式重新办理出入院手续",
+      "judgeable": "可判定（防误判护栏）",
+      "case": "domain/cases/fraud_review_cases.json fraud-002"
+    },
+    "R6": {
+      "rule_id": "R6",
+      "operator": "—",
+      "clause": "无官方条款",
+      "source": "—",
+      "quote": "跨零点如何拆",
+      "judgeable": "经验推断（T-1）",
+      "case": ""
+    },
+    "R7": {
+      "rule_id": "R7",
+      "operator": "—",
+      "clause": "无官方条款",
+      "source": "—",
+      "quote": "外出请假是否占床计费",
+      "judgeable": "经验推断（T-2）",
+      "case": ""
+    },
+    "R8": {
+      "rule_id": "R8",
+      "operator": "—",
+      "clause": "无",
+      "source": "—",
+      "quote": "转科当日归属哪一科",
+      "judgeable": "经验推断（T-3）",
+      "case": ""
+    },
+    "R9": {
+      "rule_id": "R9",
+      "operator": "—",
+      "clause": "无",
+      "source": "—",
+      "quote": "借用床是否计费",
+      "judgeable": "经验推断（T-4）",
+      "case": ""
+    }
+  }
+}

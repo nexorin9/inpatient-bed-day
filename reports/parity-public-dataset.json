@@ -1,0 +1,35 @@
+{
+  "generated_at": "2026-11-27",
+  "policy": "公开数据集只用于时点内核对拍与规模验证，不参与判定内核通过判定",
+  "datasets": [
+    {
+      "name": "synthea_fhir",
+      "source_url": "https://synthetichealth.github.io/synthea-sample-data/",
+      "license": "Apache-2.0 (Synthea)",
+      "samples": 24,
+      "passed": 23,
+      "diffs": 1,
+      "pass_rate": 0.9583,
+      "differences": [
+        {
+          "encounter_no": "SYN-E024",
+          "encounter_id": "synthea-e024",
+          "expected_segments": 4,
+          "actual_segments": 3,
+          "expected_days": 4,
+          "actual_days": 4,
+          "reason": "出院时刻落在零点，源口径含出院日计1天，[start,end) 切分不产生当日段（口径 T-1 未确认）"
+        }
+      ]
+    },
+    {
+      "name": "mimic_iv_hosp_transfers",
+      "source_url": "https://physionet.org/content/mimiciv/",
+      "samples": 0,
+      "passed": 0,
+      "diffs": 0,
+      "status": "skipped",
+      "reason": "缺少 PhysioNet 凭据（PHYSIONET_USERNAME/PASSWORD），未取得 hosp.transfers；不静默通过、不伪造数据"
+    }
+  ]
+}

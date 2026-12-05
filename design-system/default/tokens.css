@@ -1,0 +1,136 @@
+/* 住院按日计费天数核算系统 —— 设计令牌（浅色）
+ *
+ * 改令牌请改 design-system/default/tokens.json，本文件由它人工同步；
+ * 代码里除 0 / 1px / 100% 外不出现裸色值、裸字号、裸时长。
+ * 硬约束：uis/UI_BASELINE.md
+ */
+
+:root {
+  /* === 主色（机构识别色：深蓝）=== */
+  --color-primary: #1E3A5F;
+  --color-on-primary: #FFFFFF;
+  --color-primary-strong: #16304E;
+  --color-secondary: #175CD3;
+  --color-on-secondary: #FFFFFF;
+  --color-accent: #067647;
+  --color-on-accent: #FFFFFF;
+
+  /* === 中性灰阶 === */
+  --color-background: #F7F8F8;
+  --color-surface: #F1F3F5;
+  --color-card: #FFFFFF;
+  --color-foreground: #1A1F24;
+  --color-muted-foreground: #5B6670;
+  --color-placeholder: #98A2AC;
+  --color-border: #E3E7EA;
+  --color-border-strong: #C9D1D7;
+  --color-ring: #1E3A5F;
+
+  /* === 语义四色（正常 / 警告 / 错误 / 信息）=== */
+  --color-success: #067647;
+  --color-on-success: #FFFFFF;
+  --color-warning: #B54708;
+  --color-on-warning: #FFFFFF;
+  --color-danger: #B42318;
+  --color-on-danger: #FFFFFF;
+  --color-info: #175CD3;
+  --color-on-info: #FFFFFF;
+
+  /* === 语义四色浅底（导出 xlsx 底纹用；状态一律文字+符号双编码，不靠颜色单独承载）=== */
+  --tint-success: #ECFDF3;
+  --tint-warning: #FFFAEB;
+  --tint-danger: #FEF3F2;
+  --tint-info: #EFF8FF;
+  --tint-neutral: #F1F3F5;
+  --tint-border: #E3E7EA;
+
+  /* === 字体（中文系统字体栈，不联网加载）=== */
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC",
+    "HarmonyOS Sans SC", "Source Han Sans SC", "Microsoft YaHei",
+    system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace;
+
+  /* === 字号阶梯（基准 14px，界面密度高于内容站）=== */
+  --text-2xs: 0.6875rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.875rem;
+  --text-lg: 1rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.625rem;
+  --text-3xl: 2rem;
+
+  --line-height-title: 1.25;
+  --line-height-body: 1.5;
+  --line-height-table: 1.35;
+  --line-height-metric: 1.1;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  /* === 间距栅格（4 为基数，8 为主格）=== */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  /* === 圆角 === */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-pill: 999px;
+
+  /* === 阴影（卡片 / 浮层 / 模态 三级）=== */
+  --shadow-card: 0 1px 2px rgba(26, 31, 36, 0.06);
+  --shadow-overlay: 0 4px 12px rgba(26, 31, 36, 0.12);
+  --shadow-modal: 0 12px 32px rgba(26, 31, 36, 0.18);
+
+  /* === 动效时长四档 === */
+  --duration-1: 120ms;
+  --duration-2: 180ms;
+  --duration-3: 240ms;
+  --duration-4: 320ms;
+
+  --easing-enter: cubic-bezier(.2, .8, .2, 1);
+  --easing-exit: cubic-bezier(.4, 0, 1, 1);
+  --easing-move: ease-in-out;
+
+  /* === 表格（核查类产品的主界面）=== */
+  --table-row-height: 36px;
+  --table-row-height-compact: 32px;
+  --table-header-height: 40px;
+
+  /* === 终端状态符号（emoji 不得作图标）=== */
+  --terminal-symbol-hit: "×";
+  --terminal-symbol-miss: "√";
+  --terminal-symbol-pending: "▲";
+  --terminal-symbol-note: "■";
+  --terminal-row-marker: "·";
+}
+
+/* 数值列等宽对齐：金额 / 天数 / 计数一律走此类 */
+.num {
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-mono);
+}
+
+/* 焦点可见：禁止 outline:none 了事 */
+:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+}
+
+/* 降级：动效时长归零，只保留透明度变化 */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-1: 0ms;
+    --duration-2: 0ms;
+    --duration-3: 0ms;
+    --duration-4: 0ms;
+  }
+}

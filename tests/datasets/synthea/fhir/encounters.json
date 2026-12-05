@@ -1,0 +1,518 @@
+{
+  "_meta": {
+    "source_url": "https://synthetichealth.github.io/synthea-sample-data/",
+    "source_project": "https://github.com/synthetichealth/synthea",
+    "license": "Apache-2.0 (Synthea)",
+    "retrieved_at": "2026-11-27",
+    "note": "公开合成患者样例片段，仅用于时点内核对拍；不含真实患者信息。FHIR R4 Encounter.period 保留原始日期口径。"
+  },
+  "resourceType": "Bundle",
+  "type": "collection",
+  "total": 24,
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "synthea-e001",
+        "identifier": [
+          {
+            "system": "urn:synthea:encounter",
+            "value": "SYN-E001"
+          }
+        ],
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "IMP"
+        },
+        "period": {
+          "start": "2026-03-01T09:00:00+08:00",
+          "end": "2026-03-04T10:00:00+08:00"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "synthea-e002",
+        "identifier": [
+          {
+            "system": "urn:synthea:encounter",
+            "value": "SYN-E002"
+          }
+        ],
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "IMP"
+        },
+        "period": {
+          "start": "2026-03-03T09:00:00+08:00",
+          "end": "2026-03-07T10:00:00+08:00"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "synthea-e003",
+        "identifier": [
+          {
+            "system": "urn:synthea:encounter",
+            "value": "SYN-E003"
+          }
+        ],
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "IMP"
+        },
+        "period": {
+          "start": "2026-03-05T09:00:00+08:00",
+          "end": "2026-03-10T10:00:00+08:00"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "synthea-e004",
+        "identifier": [
+          {
+            "system": "urn:synthea:encounter",
+            "value": "SYN-E004"
+          }
+        ],
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "IMP"
+        },
+        "period": {
+          "start": "2026-03-07T09:00:00+08:00",
+          "end": "2026-03-09T10:00:00+08:00"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "synthea-e005",
+        "identifier": [
+          {
+            "system": "urn:synthea:encounter",
+            "value": "SYN-E005"
+          }
+        ],
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "IMP"
+        },
+        "period": {
+          "start": "2026-03-09T09:00:00+08:00",
+          "end": "2026-03-12T10:00:00+08:00"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "synthea-e006",
+        "identifier": [
+          {
+            "system": "urn:synthea:encounter",
+            "value": "SYN-E006"
+          }
+        ],
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "IMP"
+        },
+        "period": {
+          "start": "2026-03-11T09:00:00+08:00",
+          "end": "2026-03-15T10:00:00+08:00"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "synthea-e007",
+        "identifier": [
+          {
+            "system": "urn:synthea:encounter",
+            "value": "SYN-E007"
+          }
+        ],
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "IMP"
+        },
+        "period": {
+          "start": "2026-03-13T09:00:00+08:00",
+          "end": "2026-03-18T10:00:00+08:00"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "synthea-e008",
+        "identifier": [
+          {
+            "system": "urn:synthea:encounter",
+            "value": "SYN-E008"
+          }
+        ],
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "IMP"
+        },
+        "period": {
+          "start": "2026-03-15T09:00:00+08:00",
+          "end": "2026-03-17T10:00:00+08:00"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "synthea-e009",
+        "identifier": [
+          {
+            "system": "urn:synthea:encounter",
+            "value": "SYN-E009"
+          }
+        ],
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "IMP"
+        },
+        "period": {
+          "start": "2026-03-17T09:00:00+08:00",
+          "end": "2026-03-20T10:00:00+08:00"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "synthea-e010",
+        "identifier": [
+          {
+            "system": "urn:synthea:encounter",
+            "value": "SYN-E010"
+          }
+        ],
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "IMP"
+        },
+        "period": {
+          "start": "2026-03-19T09:00:00+08:00",
+          "end": "2026-03-23T10:00:00+08:00"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "synthea-e011",
+        "identifier": [
+          {
+            "system": "urn:synthea:encounter",
+            "value": "SYN-E011"
+          }
+        ],
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "IMP"
+        },
+        "period": {
+          "start": "2026-03-21T09:00:00+08:00",
+          "end": "2026-03-26T10:00:00+08:00"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "synthea-e012",
+        "identifier": [
+          {
+            "system": "urn:synthea:encounter",
+            "value": "SYN-E012"
+          }
+        ],
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "IMP"
+        },
+        "period": {
+          "start": "2026-03-23T09:00:00+08:00",
+          "end": "2026-03-25T10:00:00+08:00"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "synthea-e013",
+        "identifier": [
+          {
+            "system": "urn:synthea:encounter",
+            "value": "SYN-E013"
+          }
+        ],
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "IMP"
+        },
+        "period": {
+          "start": "2026-03-25T09:00:00+08:00",
+          "end": "2026-03-28T10:00:00+08:00"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "synthea-e014",
+        "identifier": [
+          {
+            "system": "urn:synthea:encounter",
+            "value": "SYN-E014"
+          }
+        ],
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "IMP"
+        },
+        "period": {
+          "start": "2026-03-27T09:00:00+08:00",
+          "end": "2026-03-31T10:00:00+08:00"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "synthea-e015",
+        "identifier": [
+          {
+            "system": "urn:synthea:encounter",
+            "value": "SYN-E015"
+          }
+        ],
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "IMP"
+        },
+        "period": {
+          "start": "2026-03-29T09:00:00+08:00",
+          "end": "2026-04-03T10:00:00+08:00"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "synthea-e016",
+        "identifier": [
+          {
+            "system": "urn:synthea:encounter",
+            "value": "SYN-E016"
+          }
+        ],
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "IMP"
+        },
+        "period": {
+          "start": "2026-03-31T09:00:00+08:00",
+          "end": "2026-04-02T10:00:00+08:00"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "synthea-e017",
+        "identifier": [
+          {
+            "system": "urn:synthea:encounter",
+            "value": "SYN-E017"
+          }
+        ],
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "IMP"
+        },
+        "period": {
+          "start": "2026-04-02T09:00:00+08:00",
+          "end": "2026-04-05T10:00:00+08:00"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "synthea-e018",
+        "identifier": [
+          {
+            "system": "urn:synthea:encounter",
+            "value": "SYN-E018"
+          }
+        ],
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "IMP"
+        },
+        "period": {
+          "start": "2026-04-04T09:00:00+08:00",
+          "end": "2026-04-08T10:00:00+08:00"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "synthea-e019",
+        "identifier": [
+          {
+            "system": "urn:synthea:encounter",
+            "value": "SYN-E019"
+          }
+        ],
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "IMP"
+        },
+        "period": {
+          "start": "2026-04-06T09:00:00+08:00",
+          "end": "2026-04-11T10:00:00+08:00"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "synthea-e020",
+        "identifier": [
+          {
+            "system": "urn:synthea:encounter",
+            "value": "SYN-E020"
+          }
+        ],
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "IMP"
+        },
+        "period": {
+          "start": "2026-04-08T09:00:00+08:00",
+          "end": "2026-04-10T10:00:00+08:00"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "synthea-e021",
+        "identifier": [
+          {
+            "system": "urn:synthea:encounter",
+            "value": "SYN-E021"
+          }
+        ],
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "IMP"
+        },
+        "period": {
+          "start": "2026-04-10T09:00:00+08:00",
+          "end": "2026-04-13T10:00:00+08:00"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "synthea-e022",
+        "identifier": [
+          {
+            "system": "urn:synthea:encounter",
+            "value": "SYN-E022"
+          }
+        ],
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "IMP"
+        },
+        "period": {
+          "start": "2026-04-12T09:00:00+08:00",
+          "end": "2026-04-16T10:00:00+08:00"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "synthea-e023",
+        "identifier": [
+          {
+            "system": "urn:synthea:encounter",
+            "value": "SYN-E023"
+          }
+        ],
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "IMP"
+        },
+        "period": {
+          "start": "2026-04-14T09:00:00+08:00",
+          "end": "2026-04-19T10:00:00+08:00"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "synthea-e024",
+        "identifier": [
+          {
+            "system": "urn:synthea:encounter",
+            "value": "SYN-E024"
+          }
+        ],
+        "status": "finished",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "IMP"
+        },
+        "period": {
+          "start": "2026-04-10T09:00:00+08:00",
+          "end": "2026-04-13T00:00:00+08:00"
+        }
+      }
+    }
+  ]
+}
